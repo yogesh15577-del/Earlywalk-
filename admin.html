@@ -94,6 +94,52 @@ Checking administrator access...
 function logout(){
 window.location.href="login.html";
 }
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://elkfvdevskudldnxgkqq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4Yf40bnptXQZX2xfXLOjYQ_EwEidowp";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function checkAdmin(){
+
+  const status = document.getElementById("status");
+
+  const { data: { user }, error } =
+    await supabaseClient.auth.getUser();
+
+  if(error || !user){
+    status.textContent = "Please log in first.";
+    window.location.href = "login.html";
+    return;
+  }
+
+  const { data, error: roleError } = await supabaseClient
+    .from("admin_roles")
+    .select("role")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if(roleError || !data || data.role !== "super_admin"){
+    status.textContent = "Access denied. Administrator permission required.";
+    return;
+  }
+
+  status.textContent =
+    "Super Admin verified: " + user.email;
+}
+
+async function logout(){
+  await supabaseClient.auth.signOut();
+  window.location.href = "login.html";
+}
+
+checkAdmin();
 </script>
 
 </body>

@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EARLYWALK | Admin Control Panel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#080d1b;color:white;
+min-height:100vh;
+}
+header{
+padding:20px;background:#111c32;
+border-bottom:1px solid #293750;
+display:flex;justify-content:space-between;
+align-items:center;
+}
+.logo{font-size:23px;font-weight:bold;color:#66a5ff}
+main{max-width:1000px;margin:auto;padding:25px 16px}
+h1{font-size:27px;margin-bottom:8px}
+.sub{color:#9eacc4;margin-bottom:25px}
+.status{
+background:#142d27;border:1px solid #28694f;
+padding:15px;border-radius:10px;margin-bottom:22px;
+color:#8ce0b4;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+gap:14px;
+}
+.card{
+background:#121d32;border:1px solid #293750;
+padding:22px 16px;border-radius:12px;
+}
+.card h3{font-size:16px;margin-bottom:9px}
+.card p{font-size:13px;color:#aebbd0}
+footer{text-align:center;padding:30px;color:#8593a9}
+button{
+padding:11px 17px;border:0;border-radius:7px;
+background:#286eea;color:white;font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">EARLYWALK</div>
+<button onclick="logout()">Logout</button>
+</header>
+
+<main>
+<h1>Super Admin Control Panel</h1>
+<p class="sub">Platform management dashboard</p>
+
+<div class="status" id="status">
+Checking administrator access...
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>👥 Members</h3>
+<p>Manage registered users</p>
+</div>
+<div class="card">
+<h3>📰 Blog</h3>
+<p>Publish and manage articles</p>
+</div>
+<div class="card">
+<h3>🏢 Departments</h3>
+<p>Manage platform departments</p>
+</div>
+<div class="card">
+<h3>📊 Analytics</h3>
+<p>Monitor website activity</p>
+</div>
+<div class="card">
+<h3>🛍️ Products</h3>
+<p>Manage digital products</p>
+</div>
+<div class="card">
+<h3>⚙️ Settings</h3>
+<p>Platform configuration</p>
+</div>
+</div>
+</main>
+
+<footer>© 2027 EARLYWALK. All Rights Reserved.</footer>
+
+<script>
+function logout(){
+window.location.href="login.html";
+}
+</script>
+
+</body>
+</html>

@@ -24,7 +24,6 @@ html
   transform: translateY(-3px);
   box-shadow: 0 8px 25px rgba(38, 121, 237, 0.3);
 }
->
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;background:#071426;color:#f5f8ff;line-height:1.6}
@@ -93,9 +92,9 @@ section{padding:60px 6%}
 <div class="item"><span class="number">05 / LEARN</span><h3>Education & Learning</h3><p>Develop practical AI and digital skills and share knowledge.</p></div>
 <div class="item"><span class="number">06 / SELL</span><h3>Digital Products</h3><p>Create and sell templates, guides and useful digital products.</p></div>
 </div>
-<a href="register.html" class="join-button">Join EARLYWALK</a><a href="register.html" class="join-button">Join EARLYWALK</a>
+<a href="register.html" class="join-button">Join EARLYWALK</a>
 <a href="login.html" style="color:#55aaff; margin-left:15px;">Sign In</a>
-<a href="login.html" style="color:#55aaff; margin-left:15px;">Sign In</a>
+</section>
 <section class="steps">
 <h2 class="section-title">How It Works</h2>
 <p class="sub">A simple path from learning to opportunity.</p>

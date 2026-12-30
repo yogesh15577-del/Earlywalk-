@@ -129,10 +129,8 @@ async function loadBlogPosts() {
         .eq("status", "published")
         .order("created_at", { ascending: false });
 
-    if (error) {
-        console.error("Blog loading error:", error.message);
-        return;
-    }
+    if (error) {blogContainer.textContent = "Error: " + error.message;
+return;}
 
     const blogContainer = document.getElementById("blog-posts");
 blogContainer.innerHTML = "";

@@ -134,7 +134,30 @@ async function loadBlogPosts() {
         return;
     }
 
-    console.log("Published blog posts:", data);
+    const blogContainer = document.getElementById("blog-posts");
+blogContainer.innerHTML = "";
+
+if (data.length === 0) {
+    blogContainer.innerHTML = "<p>No articles published yet.</p>";
+    return;
+}
+
+data.forEach(post => {
+    const article = document.createElement("article");
+    article.className = "article";
+
+    const category = document.createElement("small");
+    category.textContent = post.category || "EARLYWALK";
+
+    const title = document.createElement("h3");
+    title.textContent = post.title;
+
+    const content = document.createElement("p");
+    content.textContent = post.content;
+
+    article.append(category, title, content);
+    blogContainer.appendChild(article);
+});
 }
 
 loadBlogPosts();

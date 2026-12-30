@@ -111,6 +111,33 @@ footer {
   © 2027 EARLYWALK. All Rights Reserved.
   <p>AI Skills. Global Opportunities. Real Earnings.</p>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+const SUPABASE_URL = "https://elkfvdevskudldnxgkqq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4Yf40bnptXQZX2xfXLOjYQ_EwEidowp";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+async function loadBlogPosts() {
+    const { data, error } = await supabaseClient
+        .from("blog_posts")
+        .select("*")
+        .eq("status", "published")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Blog loading error:", error.message);
+        return;
+    }
+
+    console.log("Published blog posts:", data);
+}
+
+loadBlogPosts();
+</script>
 </body>
 </html>

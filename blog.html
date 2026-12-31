@@ -159,7 +159,11 @@ async function loadBlogPosts() {
         const content = document.createElement("p");
         content.textContent = post.description || post.content || "";
 
-        article.append(category, title, content);
+        const readLink = document.createElement("a");
+readLink.href = "article.html?id=" + encodeURIComponent(post.id);
+readLink.textContent = "Read Article →";
+
+article.append(category, title, content, readLink);
         blogContainer.appendChild(article);
     });
 }

@@ -60,6 +60,49 @@ background:#286eea;color:white;font-weight:bold;
 Checking administrator access...
 </div>
 
+<div class="card" style="margin-bottom:20px;">
+  <h2>📰 Blog Management</h2>
+
+  <input
+    id="blogTitle"
+    type="text"
+    placeholder="Article title"
+    style="width:100%;padding:12px;margin:12px 0;"
+  >
+
+  <input
+    id="blogCategory"
+    type="text"
+    placeholder="Article category"
+    style="width:100%;padding:12px;margin-bottom:12px;"
+  >
+
+  <textarea
+    id="blogDescription"
+    placeholder="Short description"
+    style="width:100%;padding:12px;margin-bottom:12px;"
+  ></textarea>
+
+  <textarea
+    id="blogContent"
+    placeholder="Full article content"
+    style="width:100%;padding:12px;margin-bottom:12px;"
+  ></textarea>
+
+  <label>
+    <input type="checkbox" id="blogPublished">
+    Publish immediately
+  </label>
+
+  <br><br>
+
+  <button onclick="addBlogPost()">
+    Save Article
+  </button>
+
+  <p id="blogMessage" style="margin-top:12px;"></p>
+</div>
+
 <div class="grid">
 <div class="card">
 <h3>👥 Members</h3>
@@ -133,6 +176,47 @@ async function logout() {
   await supabaseClient.auth.signOut();
   window.location.href = "login.html";
 }
+
+async function addBlogPost() {
+  const message = document.getElementById("blogMessage");
+
+  const title = document.getElementById("blogTitle").value.trim();
+  const category = document.getElementById("blogCategory").value.trim();
+  const description = document.getElementById("blogDescription").value.trim();
+  const content = document.getElementById("blogContent").value.trim();
+  const published = document.getElementById("blogPublished").checked;
+
+  if (!title || !content) {
+    message.textContent = "Please enter article title and content.";
+    return;
+  }
+
+  message.textContent = "Saving article...";
+
+  const { error } = await supabaseClient
+    .from("blog_posts")
+    .insert([{
+      title,
+      category,
+      description,
+      content,
+      published
+    }]);
+
+  if (error) {
+    message.textContent = "Error: " + error.message;
+    return;
+  }
+
+  message.textContent = "Article saved successfully!";
+
+  document.getElementById("blogTitle").value = "";
+  document.getElementById("blogCategory").value = "";
+  document.getElementById("blogDescription").value = "";
+  document.getElementById("blogContent").value = "";
+  document.getElementById("blogPublished").checked = false;
+}
+
 
 checkAdmin();
 </script>

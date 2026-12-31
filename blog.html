@@ -150,12 +150,24 @@ async function loadBlogPosts() {
         const article = document.createElement("article");
         article.className = "article";
 
-        const category = document.createElement("small");
+        
+const category = document.createElement("small");
 category.textContent = post.category || "EARLYWALK";
 
-// Article cover image
+const title = document.createElement("h3");
+title.textContent = post.title;
+
+const content = document.createElement("p");
+content.textContent = post.description || post.content || "";
+
+const readLink = document.createElement("a");
+readLink.href = "article.html?id=" + encodeURIComponent(post.id);
+readLink.textContent = "Read Article →";
+
+// Display article category first
 article.append(category);
 
+// Display cover image if available
 if (post.image_url) {
     const image = document.createElement("img");
     image.src = post.image_url;
@@ -167,20 +179,12 @@ if (post.image_url) {
     image.style.margin = "12px 0";
     article.appendChild(image);
 }
-      article.append(title, content, readLink);
-      
-        const title = document.createElement("h3");
-        title.textContent = post.title;
 
-        const content = document.createElement("p");
-        content.textContent = post.description || post.content || "";
+// Display article details
+article.append(title, content, readLink);
 
-        const readLink = document.createElement("a");
-readLink.href = "article.html?id=" + encodeURIComponent(post.id);
-readLink.textContent = "Read Article →";
-
-article.append(category, title, content, readLink);
-        blogContainer.appendChild(article);
+blogContainer.appendChild(article);
+   
     });
 }
 

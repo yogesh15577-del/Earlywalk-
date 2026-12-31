@@ -151,8 +151,24 @@ async function loadBlogPosts() {
         article.className = "article";
 
         const category = document.createElement("small");
-        category.textContent = post.category || "EARLYWALK";
+category.textContent = post.category || "EARLYWALK";
 
+// Article cover image
+article.append(category);
+
+if (post.image_url) {
+    const image = document.createElement("img");
+    image.src = post.image_url;
+    image.alt = post.title;
+    image.style.width = "100%";
+    image.style.height = "220px";
+    image.style.objectFit = "cover";
+    image.style.borderRadius = "10px";
+    image.style.margin = "12px 0";
+    article.appendChild(image);
+}
+      article.append(title, content, readLink);
+      
         const title = document.createElement("h3");
         title.textContent = post.title;
 

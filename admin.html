@@ -82,13 +82,18 @@ Checking administrator access...
   placeholder="Short description"
   style="width:100%;padding:12px;margin-bottom:12px;background:#ffffff;color:#111111;border:1px solid #cccccc;border-radius:6px;font-size:16px;"
 ></textarea>
-
+  
 <textarea
   id="blogContent"
   placeholder="Full article content"
   style="width:100%;padding:12px;margin-bottom:12px;background:#ffffff;color:#111111;border:1px solid #cccccc;border-radius:6px;font-size:16px;"
 ></textarea>
-
+<input
+  id="blogImage"
+  type="url"
+  placeholder="Article image URL"
+  style="width:100%;padding:12px;margin-bottom:12px;background:#ffffff;color:#111111;border:1px solid #cccccc;border-radius:6px;font-size:16px;"
+>
   <label>
     <input type="checkbox" id="blogPublished">
     Publish immediately
@@ -194,6 +199,7 @@ async function addBlogPost() {
   const category = document.getElementById("blogCategory").value.trim();
   const description = document.getElementById("blogDescription").value.trim();
   const content = document.getElementById("blogContent").value.trim();
+  const image_url = document.getElementById("blogImage").value.trim();
   const published = document.getElementById("blogPublished").checked;
 
   if (!title || !content) {
@@ -210,6 +216,7 @@ async function addBlogPost() {
       category,
       description,
       content,
+      image_url, 
       published
     }]);
 
@@ -224,6 +231,7 @@ async function addBlogPost() {
   document.getElementById("blogCategory").value = "";
   document.getElementById("blogDescription").value = "";
   document.getElementById("blogContent").value = "";
+  document.getElementById("blogImage").value = "";
   document.getElementById("blogPublished").checked = false;
 }
 

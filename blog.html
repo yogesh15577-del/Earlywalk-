@@ -153,6 +153,14 @@ async function loadBlogPosts() {
         
 const category = document.createElement("small");
 category.textContent = post.category || "EARLYWALK";
+      const date = document.createElement("small");
+date.textContent = post.created_at
+  ? new Date(post.created_at).toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    })
+  : "";
 
 const title = document.createElement("h3");
 title.textContent = post.title;
@@ -165,7 +173,7 @@ readLink.href = "article.html?id=" + encodeURIComponent(post.id);
 readLink.textContent = "Read Article →";
 
 // Display article category first
-article.append(category);
+article.append(category, date);
 
 // Display cover image if available
 if (post.image_url) {

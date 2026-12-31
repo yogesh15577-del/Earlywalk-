@@ -150,6 +150,8 @@ if (data.image_url) {
 
   document.getElementById("content").textContent =
     data.content || "";
+
+  await loadRelatedArticles(articleId);
 }
 async function loadRelatedArticles(currentId) {
   const { data, error } = await supabaseClient

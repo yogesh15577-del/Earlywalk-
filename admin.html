@@ -90,10 +90,6 @@ Checking administrator access...
 
 <footer>© 2027 EARLYWALK. All Rights Reserved.</footer>
 
-<script>
-function logout(){
-window.location.href="login.html";
-}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -106,14 +102,13 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-async function checkAdmin(){
-
+async function checkAdmin() {
   const status = document.getElementById("status");
 
   const { data: { user }, error } =
     await supabaseClient.auth.getUser();
 
-  if(error || !user){
+  if (error || !user) {
     status.textContent = "Please log in first.";
     window.location.href = "login.html";
     return;
@@ -125,22 +120,21 @@ async function checkAdmin(){
     .eq("user_id", user.id)
     .maybeSingle();
 
-  if(roleError || !data || data.role !== "super_admin"){
-    status.textContent = "Access denied. Administrator permission required.";
+  if (roleError || !data || data.role !== "super_admin") {
+    status.textContent =
+      "Access denied. Administrator permission required.";
     return;
   }
 
-  status.textContent =
-    "Super Admin verified: " + user.email;
+  status.textContent = "Super Admin verified: " + user.email;
 }
 
-async function logout(){
+async function logout() {
   await supabaseClient.auth.signOut();
   window.location.href = "login.html";
 }
 
 checkAdmin();
 </script>
-
 </body>
 </html>

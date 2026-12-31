@@ -45,7 +45,19 @@
       line-height: 1.8;
       white-space: pre-wrap;
     }
+.cover-image {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 20px 0;
+}
 
+.author {
+  color: #94a3b8;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
     a {
       color: #38bdf8;
       text-decoration: none;
@@ -62,13 +74,15 @@
 
 <div class="container">
   <a href="blog.html">← Back to Blog</a>
-
+ 
   <p class="category" id="category">Loading...</p>
-
+<img id="coverImage" class="cover-image" style="display:none;">
   <h1 id="title">Loading article...</h1>
 
   <p class="date" id="date"></p>
-
+<p class="author" id="author">
+  By EARLYWALK Editorial Team
+</p>
   <div class="content" id="content"></div>
 
   <a class="back" href="blog.html">← All Articles</a>

@@ -196,19 +196,60 @@ async function logout() {
   window.location.href = "login.html";
 }
 
+
 async function addBlogPost() {
   const message = document.getElementById("blogMessage");
+  const imageStatus = document.getElementById("imageUploadStatus");
 
   const title = document.getElementById("blogTitle").value.trim();
   const category = document.getElementById("blogCategory").value.trim();
   const description = document.getElementById("blogDescription").value.trim();
   const content = document.getElementById("blogContent").value.trim();
-  const image_url = document.getElementById("blogImage").value.trim();
+  const imageFile = document.getElementById("blogImage").files[0];
   const published = document.getElementById("blogPublished").checked;
 
   if (!title || !content) {
     message.textContent = "Please enter article title and content.";
     return;
+  }
+
+  let image_url = "";
+
+  if (imageFile) {
+    if (!imageFile.type.startsWith("image/")) {
+      message.textContent = "Please select a valid image.";
+      return;
+    }
+
+    if (imageFile.size > 5 * 1024 * 1024) {
+      message.textContent = "Image must be smaller than 5 MB.";
+      return;
+    }
+
+    message.textContent = "Uploading image...";
+    imageStatus.textContent = "Please wait...";
+
+    const safeName = imageFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const filePath = Date.now() + "_" + safeName;
+
+    const { error: uploadError } = await supabaseClient
+      .storage
+      .from("blog-images")
+      .upload(filePath, imageFile);
+
+    if (uploadError) {
+      message.textContent = "Image upload error: " + uploadError.message;
+      imageStatus.textContent = "";
+      return;
+    }
+
+    const { data: imageData } = supabaseClient
+      .storage
+      .from("blog-images")
+      .getPublicUrl(filePath);
+
+    image_url = imageData.publicUrl;
+    imageStatus.textContent = "Image uploaded successfully!";
   }
 
   message.textContent = "Saving article...";
@@ -220,7 +261,7 @@ async function addBlogPost() {
       category,
       description,
       content,
-      image_url, 
+      image_url,
       published
     }]);
 
@@ -238,6 +279,7 @@ async function addBlogPost() {
   document.getElementById("blogImage").value = "";
   document.getElementById("blogPublished").checked = false;
 }
+
 
 
 async function loadAdminBlogs() {

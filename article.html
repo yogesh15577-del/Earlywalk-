@@ -126,6 +126,13 @@ async function loadArticle() {
     data.category || "EARLYWALK";
 
   document.getElementById("title").textContent = data.title;
+  const coverImage = document.getElementById("coverImage");
+
+if (data.image_url) {
+  coverImage.src = data.image_url;
+  coverImage.alt = data.title || "Article cover";
+  coverImage.style.display = "block";
+}
 
   document.getElementById("date").textContent =
     data.created_at

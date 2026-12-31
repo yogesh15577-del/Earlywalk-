@@ -40,11 +40,15 @@
     }
 
     .content {
-      color: #f1f5f9;
-      font-size: 17px;
-      line-height: 1.8;
-      white-space: pre-wrap;
-    }
+  color: #f1f5f9;
+  font-size: 18px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  margin-top: 25px;
+  letter-spacing: 0.2px;
+}
+  
 .cover-image {
   width: 100%;
   max-height: 420px;
@@ -79,12 +83,17 @@
 <img id="coverImage" class="cover-image" style="display:none;">
   <h1 id="title">Loading article...</h1>
 
-  <p class="date" id="date"></p>
-<p class="author" id="author">
-  By EARLYWALK Editorial Team
-</p>
+  <div class="article-meta">
+  <span id="date"></span>
+  <span id="author">By EARLYWALK Editorial Team</span>
+</div>
+  
   <div class="content" id="content"></div>
+<h2>Related Articles</h2>
 
+<div id="relatedArticles">
+  Loading related articles...
+</div>
   <a class="back" href="blog.html">← All Articles</a>
 </div>
 
@@ -142,7 +151,33 @@ if (data.image_url) {
   document.getElementById("content").textContent =
     data.content || "";
 }
+async function loadRelatedArticles(currentId) {
+  const { data, error } = await supabaseClient
+    .from("blog_posts")
+    .select("id, title, category")
+    .eq("published", true)
+    .neq("id", currentId)
+    .order("created_at", { ascending: false })
+    .limit(3);
 
+  const container = document.getElementById("relatedArticles");
+  container.innerHTML = "";
+
+  if (error || !data || data.length === 0) {
+    container.textContent = "No related articles available yet.";
+    return;
+  }
+
+  data.forEach(post => {
+    const link = document.createElement("a");
+    link.href = "article.html?id=" + encodeURIComponent(post.id);
+    link.textContent = post.title;
+    link.style.display = "block";
+    link.style.margin = "12px 0";
+
+    container.appendChild(link);
+  });
+}
 loadArticle();
 </script>
 

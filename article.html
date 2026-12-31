@@ -165,10 +165,15 @@ async function loadRelatedArticles(currentId) {
   const container = document.getElementById("relatedArticles");
   container.innerHTML = "";
 
-  if (error || !data || data.length === 0) {
-    container.textContent = "No related articles available yet.";
-    return;
-  }
+  if (error) {
+  container.textContent = "Error: " + error.message;
+  return;
+}
+
+if (!data || data.length === 0) {
+  container.textContent = "No related articles available yet.";
+  return;
+}
 
   data.forEach(post => {
     const link = document.createElement("a");

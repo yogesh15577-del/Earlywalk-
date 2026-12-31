@@ -88,12 +88,16 @@ Checking administrator access...
   placeholder="Full article content"
   style="width:100%;padding:12px;margin-bottom:12px;background:#ffffff;color:#111111;border:1px solid #cccccc;border-radius:6px;font-size:16px;"
 ></textarea>
+<label for="blogImage">Upload Blog Cover Image</label>
+
 <input
   id="blogImage"
-  type="url"
-  placeholder="Article image URL"
+  type="file"
+  accept="image/*"
   style="width:100%;padding:12px;margin-bottom:12px;background:#ffffff;color:#111111;border:1px solid #cccccc;border-radius:6px;font-size:16px;"
 >
+
+<p id="imageUploadStatus"></p>
   <label>
     <input type="checkbox" id="blogPublished">
     Publish immediately

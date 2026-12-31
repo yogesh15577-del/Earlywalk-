@@ -173,7 +173,11 @@ readLink.href = "article.html?id=" + encodeURIComponent(post.id);
 readLink.textContent = "Read Article →";
 
 // Display article category first
-article.append(category, date);
+      
+const author = document.createElement("small");
+author.textContent = "By EARLYWALK Editorial Team";
+
+article.append(category, date, author);
 
 // Display cover image if available
 if (post.image_url) {

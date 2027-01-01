@@ -164,5 +164,61 @@
   © 2027 EARLYWALK. All rights reserved.
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://elkfvdevskudldnxgkqq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4Yf40bnptXQZX2xfXLOjYQ_EwEidowp";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById("serviceForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const message = document.getElementById("serviceMessage");
+  const button = this.querySelector('button[type="submit"]');
+
+  const title = document.getElementById("serviceTitle").value.trim();
+  const category = document.getElementById("serviceCategory").value;
+  const description = document.getElementById("serviceDescription").value.trim();
+  const price = Number(document.getElementById("servicePrice").value);
+  const email = document.getElementById("serviceEmail").value.trim();
+
+  if (!title || !category || !description || !email || !Number.isFinite(price) || price < 0) {
+    message.textContent = "Please enter valid service details.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Submitting your service...";
+
+  const { error } = await supabaseClient
+    .from("service_listings")
+    .insert([{
+      title: title,
+      category: category,
+      description: description,
+      price: price,
+      currency: "USD",
+      contact_email: email,
+      status: "pending"
+    }]);
+
+  button.disabled = false;
+
+  if (error) {
+    message.textContent = "Submission failed: " + error.message;
+    return;
+  }
+
+  message.textContent = "Service submitted successfully! It is awaiting review.";
+
+  document.getElementById("serviceForm").reset();
+});
+</script>
+
 </body>
 </html>

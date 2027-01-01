@@ -51,7 +51,26 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
   <section class="view" id="video">
    <div class="viewhead"><div><h3>Video Studio</h3><p>Import and preview a video. Set a trim range and save project details.</p></div></div>
    <div class="field"><label for="videoFile">Choose video file</label><input type="file" id="videoFile" accept="video/*"></div>
-   <div class="preview" id="videoPreview"><span class="muted">Your video preview will appear here.</span></div>
+   <div class="preview" id="videoPreview">
+  <span class="muted">Your video preview will appear here.</span>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <h4>Video Playback Controls</h4>
+  <div class="field">
+    <label for="videoSeek">Timeline</label>
+    <input type="range" id="videoSeek" min="0" max="100" value="0">
+    <div class="row">
+      <small id="videoCurrentTime">00:00</small>
+      <small id="videoTotalTime">00:00</small>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="videoPlay">▶ Play</button>
+    <button class="btn" id="videoPause">Ⅱ Pause</button>
+    <button class="btn" id="videoRestart">↺ Restart</button>
+  </div>
+</div>
    <div class="grid">
     <div class="field"><label for="videoStart">Trim start (seconds)</label><input id="videoStart" type="number" min="0" step=".1" value="0"></div>
     <div class="field"><label for="videoEnd">Trim end (seconds)</label><input id="videoEnd" type="number" min="0" step=".1" placeholder="Video duration"></div>

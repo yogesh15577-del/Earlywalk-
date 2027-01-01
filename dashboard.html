@@ -213,6 +213,9 @@
 document.getElementById("member-name").textContent =
   memberEmail.split("@")[0] || "Member";
         
+       document.getElementById("member-email").textContent =
+  memberEmail; 
+        
       } catch (error) {
         message.textContent =
           "Unable to verify your session. Please try logging in again.";

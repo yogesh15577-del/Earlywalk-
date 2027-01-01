@@ -168,14 +168,15 @@
     <h2 style="color:white;">Professional Video Editor</h2>
 
     <label>Upload Videos</label>
-
-<input
+    <input
   type="file"
   id="editorVideoUpload"
-  accept="*/*"
+  accept="video/*,image/*"
   multiple
+  capture="none"
   style="display:block;width:100%;padding:15px;"
 >
+   
     <video id="editorPreview" controls playsinline
       style="width:100%;display:none;background:black;margin-top:20px;border-radius:10px;"></video>
 

@@ -173,6 +173,20 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
  $('refreshProjects').addEventListener('click',renderProjects);
 
  let currentVideo=null, videoDuration=0;
+ function formatVideoTime(seconds){
+  if(!Number.isFinite(seconds)) return "00:00";
+  const mins=Math.floor(seconds/60);
+  const secs=Math.floor(seconds%60);
+  return String(mins).padStart(2,"0")+":"+String(secs).padStart(2,"0");
+}
+
+function updateVideoTimeline(video){
+  $("videoSeek").value=video.duration
+    ? (video.currentTime/video.duration)*100 : 0;
+
+  $("videoCurrentTime").textContent=formatVideoTime(video.currentTime);
+  $("videoTotalTime").textContent=formatVideoTime(video.duration);
+}
  $('videoFile').addEventListener('change',e=>{
    const file=e.target.files[0];if(!file)return;
    if(currentVideo)URL.revokeObjectURL(currentVideo);

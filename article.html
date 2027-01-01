@@ -123,14 +123,19 @@ Share Article
 <script>
 document.getElementById("shareArticle")
 .addEventListener("click", function () {
-  const title = document.title;
+
   const url = window.location.href;
-  const message = "Read this article on EARLYWALK: " + title + " " + url;
+
+  const facebookURL =
+    "https://www.facebook.com/sharer/sharer.php?u=" +
+    encodeURIComponent(url);
 
   window.open(
-    "https://api.whatsapp.com/send?text=" + encodeURIComponent(message),
-    "_blank"
+    facebookURL,
+    "_blank",
+    "width=600,height=500"
   );
+
 });
 </script>
 

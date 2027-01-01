@@ -173,13 +173,24 @@ function displayServices(services) {
 }
 
 function filterServices() {
-  const search = document.getElementById("searchServices").value.toLowerCase();
+  const search = document.getElementById("searchServices").value.trim().toLowerCase();
   const category = document.getElementById("categoryFilter").value;
 
-  const filtered = allServices.filter(service =>
-    service.title.toLowerCase().includes(search) &&
-    (!category || service.category === category)
-  );
+  const filtered = allServices.filter(service => {
+    const title = (service.title || "").toLowerCase();
+    const serviceCategory = (service.category || "").toLowerCase();
+    const description = (service.description || "").toLowerCase();
+
+    const matchesSearch =
+      title.includes(search) ||
+      serviceCategory.includes(search) ||
+      description.includes(search);
+
+    const matchesCategory =
+      !category || service.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
 
   displayServices(filtered);
 }

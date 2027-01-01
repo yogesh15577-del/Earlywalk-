@@ -195,14 +195,47 @@ function updateVideoTimeline(video){
   $("videoTotalTime").textContent=formatVideoTime(video.duration);
 }
  $('videoFile').addEventListener('change',e=>{
-   const file=e.target.files[0];if(!file)return;
-   if(currentVideo)URL.revokeObjectURL(currentVideo);
-   currentVideo=URL.createObjectURL(file);
-   const v=document.createElement('video');v.src=currentVideo;v.controls=true;v.playsInline=true;
-   v.addEventListener('loadedmetadata',()=>{videoDuration=v.duration;$('videoEnd').value=videoDuration.toFixed(1)});
-   $('videoPreview').replaceChildren(v);
-   $('videoStart').value=0;$('videoEnd').placeholder='Loading duration…';
- });
+  const file=e.target.files[0];
+  if(!file)return;
+
+  if(currentVideo)URL.revokeObjectURL(currentVideo);
+
+  currentVideo=URL.createObjectURL(file);
+
+  const v=document.createElement('video');
+  v.src=currentVideo;
+  v.controls=true;
+  v.playsInline=true;
+  videoPlayer=v;
+
+  v.addEventListener('loadedmetadata',()=>{
+    videoDuration=v.duration;
+    $('videoEnd').value=videoDuration.toFixed(1);
+    updateVideoTimeline(v);
+  });
+
+  v.addEventListener('timeupdate',()=>{
+    updateVideoTimeline(v);
+  });
+
+  $('videoPlay').onclick=()=>v.play();
+  $('videoPause').onclick=()=>v.pause();
+
+  $('videoRestart').onclick=()=>{
+    v.currentTime=0;
+    v.play();
+  };
+
+  $('videoSeek').oninput=()=>{
+    if(videoDuration){
+      v.currentTime=(Number($('videoSeek').value)/100)*videoDuration;
+    }
+  };
+
+  $('videoPreview').replaceChildren(v);
+  $('videoStart').value=0;
+  $('videoEnd').placeholder='Loading duration…';
+});
  $('setVideoEnd').addEventListener('click',()=>{if(videoDuration)$('videoEnd').value=videoDuration.toFixed(1)});
  $('saveVideoProject').addEventListener('click',()=>{
    const file=$('videoFile').files[0];if(!file){alert('Please choose a video first.');return}

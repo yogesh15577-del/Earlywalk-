@@ -207,7 +207,11 @@
           window.location.href = "login.html";
           return;
         }
+       const memberEmail = data.session.user.email || "";
 
+document.getElementById("member-name").textContent =
+  memberEmail.split("@")[0] || "Member";
+        
       } catch (error) {
         message.textContent =
           "Unable to verify your session. Please try logging in again.";

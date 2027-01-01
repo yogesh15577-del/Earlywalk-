@@ -75,8 +75,15 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
     <div class="field"><label for="videoStart">Trim start (seconds)</label><input id="videoStart" type="number" min="0" step=".1" value="0"></div>
     <div class="field"><label for="videoEnd">Trim end (seconds)</label><input id="videoEnd" type="number" min="0" step=".1" placeholder="Video duration"></div>
    </div>
-   <div class="actions"><button class="btn" id="setVideoEnd">Use full duration</button><button class="btn primary" id="saveVideoProject">Save video project</button></div>
-   <div class="notice">Current capability: local video preview and trim-point planning. Exporting a trimmed video and multi-track editing are not enabled in this foundation build.</div>
+   <div class="actions">
+  <button class="btn" id="setVideoEnd">Use full duration</button>
+  <button class="btn" id="saveVideoProject">Save video project</button>
+  <button class="btn primary" id="exportTrimmedVideo">Export trimmed video</button>
+</div>
+
+<div class="notice" id="videoExportStatus">
+  Select your start and end points, then export your trimmed video.
+</div>
   </section>
 
   <section class="view" id="design">

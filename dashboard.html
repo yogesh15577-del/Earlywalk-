@@ -1,86 +1,226 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EARLYWALK | Member Dashboard</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#071426;color:#f5f8ff;line-height:1.6}
-header{padding:20px 6%;background:#0d1e33;border-bottom:1px solid #29415e}
-.brand{font-size:23px;font-weight:bold;letter-spacing:2px;color:#75bdff}
-main{max-width:1050px;margin:auto;padding:45px 6%}
-.welcome{margin-bottom:30px}
-.welcome h1{font-size:30px;margin-bottom:8px}
-.welcome p{color:#aebed0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:linear-gradient(145deg,#142b47,#0d1e33);border:1px solid #29415e;padding:24px;border-radius:13px}
-.card h2{font-size:18px;color:#75bdff;margin-bottom:10px}
-.card p{font-size:14px;color:#b8c7d9}
-.status{margin-top:30px;padding:22px;border:1px solid #29415e;border-radius:12px;color:#b8c7d9}
-footer{text-align:center;padding:25px;color:#91a6bd;font-size:13px}
-</style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<>
-<header>
-<div class="brand">∞ EARLYWALK</div>
-</header>
-<main>
-<div class="welcome">
-<h1>Welcome to EARLYWALK</h1>
-<p>Your journey from AI skills to real opportunities starts here.</p>
-</div>
-<div class="grid">
-<div class="card">
-<h2>My Profile</h2>
-<p>Manage your member information.</p>
-</div>
-<div class="card">
-<h2>Explore Services</h2>
-<p>Discover services and opportunities.</p>
-</div>
-<div class="card">
-<h2>My Orders</h2>
-<p>View your customer orders and work.</p>
-</div>
-<div class="card">
-<h2>My Earnings</h2>
-<p>Track your earnings from genuine work.</p>
-</div>
-<div class="card">
-<h2>Digital Products</h2>
-<p>Explore and manage digital products.</p>
-</div>
-<div class="card">
-<h2>Learn AI</h2>
-<p>Build practical AI and digital skills.</p>
-</div>
-</div>
-<div class="status">
-<strong>Member Dashboard Preview</strong>
-<p>Account verification and member features will be connected in the next development steps.</p>
-</div>
-</main>
-<footer>© 2026 EARLYWALK · Always One Step Ahead.</footer>
-<script>
-const SUPABASE_URL = "https://elkfvdevskudldnxgkqq.supabase.co/rest/v1/";
-const SUPABASE_KEY = "sb_publishable_4Yf40bnptXQZX2xfXLOjYQ_EwEidowp";
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EARLYWALK | Member Dashboard</title>
 
-const client = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-async function protectDashboard() {
-  const { data, error } = await client.auth.getSession();
+    body {
+      font-family: Arial, sans-serif;
+      background: #071426;
+      color: #f5f8ff;
+      line-height: 1.6;
+    }
 
-  if (error || !data.session) {
-    window.location.href = "login.html";
-    return;
-  }
-}
+    header {
+      padding: 20px 6%;
+      background: #0d1e33;
+      border-bottom: 1px solid #29415e;
+    }
 
-protectDashboard();
-      </script>
+    .brand {
+      font-size: 23px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: #75bdff;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: auto;
+      padding: 45px 6%;
+    }
+
+    .welcome {
+      margin-bottom: 30px;
+    }
+
+    .welcome h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .welcome p {
+      color: #aebed0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      display: block;
+      background: linear-gradient(145deg, #142b47, #0d1e33);
+      border: 1px solid #29415e;
+      padding: 24px;
+      border-radius: 13px;
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #75bdff;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      color: #75bdff;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #b8c7d9;
+    }
+
+    .studio-card {
+      border-color: #4b8fc8;
+      background: linear-gradient(145deg, #17395b, #102944);
+    }
+
+    .status {
+      margin-top: 30px;
+      padding: 22px;
+      border: 1px solid #29415e;
+      border-radius: 12px;
+      color: #b8c7d9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #91a6bd;
+      font-size: 13px;
+    }
+
+    #auth-message {
+      margin-top: 12px;
+      color: #ffd18a;
+      font-size: 14px;
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">∞ EARLYWALK</div>
+  </header>
+
+  <main>
+
+    <div class="welcome">
+      <h1>Welcome to EARLYWALK</h1>
+      <p>Your journey from AI skills to real opportunities starts here.</p>
+      <p id="auth-message" role="status"></p>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="profile.html">
+        <h2>My Profile</h2>
+        <p>Manage your member information.</p>
+      </a>
+
+      <a class="card" href="services.html">
+        <h2>Explore Services</h2>
+        <p>Discover services and opportunities.</p>
+      </a>
+
+      <a class="card" href="orders.html">
+        <h2>My Orders</h2>
+        <p>View your customer orders and work.</p>
+      </a>
+
+      <a class="card" href="earnings.html">
+        <h2>My Earnings</h2>
+        <p>Track your earnings from genuine work.</p>
+      </a>
+
+      <a class="card" href="digital-products.html">
+        <h2>Digital Products</h2>
+        <p>Explore and manage digital products.</p>
+      </a>
+
+      <a class="card" href="learn.html">
+        <h2>Learn AI</h2>
+        <p>Build practical AI and digital skills.</p>
+      </a>
+
+      <a class="card studio-card" href="creative-studio.html">
+        <h2>🎬 Creative Studio</h2>
+        <p>
+          Create and work on videos, designs,
+          written content and audio in one workspace.
+        </p>
+      </a>
+
+    </div>
+
+    <div class="status">
+      <strong>Member Dashboard Preview</strong>
+      <p>
+        Some member sections are previews and will become
+        active as those features are developed.
+      </p>
+    </div>
+
+  </main>
+
+  <footer>
+    © 2027 EARLYWALK · Always One Step Ahead.
+  </footer>
+
+  <script>
+    const SUPABASE_URL =
+      "https://elkfvdevskudldnxgkqq.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_4Yf40bnptXQZX2xfXLOjYQ_EwEidowp";
+
+    const client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    async function protectDashboard() {
+      const message = document.getElementById("auth-message");
+
+      try {
+        const { data, error } = await client.auth.getSession();
+
+        if (error || !data.session) {
+          window.location.href = "login.html";
+          return;
+        }
+
+      } catch (error) {
+        message.textContent =
+          "Unable to verify your session. Please try logging in again.";
+
+        console.error(
+          "Dashboard session check failed:",
+          error
+        );
+      }
+    }
+
+    protectDashboard();
+  </script>
+
+</body>
 </html>

@@ -515,6 +515,112 @@ async function deleteSocialLink(id) {
   loadSocialLinks();
 }
 
+async function loadAdminServices() {
+  const list = document.getElementById("adminServiceList");
+
+  list.textContent = "Loading services...";
+
+  const { data, error } = await supabaseClient
+    .from("service_listings")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.textContent = "Error loading services: " + error.message;
+    return;
+  }
+
+  list.replaceChildren();
+
+  if (!data || data.length === 0) {
+    list.textContent = "No service submissions yet.";
+    return;
+  }
+
+  data.forEach(service => {
+    const item = document.createElement("div");
+    item.style.cssText =
+      "padding:15px;margin:12px 0;background:#263449;border-radius:8px;";
+
+    const title = document.createElement("h3");
+    title.textContent = service.title;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Category: " + service.category +
+      " | Price: " + service.currency + " " + service.price;
+
+    const description = document.createElement("p");
+    description.textContent = service.description;
+
+    const email = document.createElement("p");
+    email.textContent = "Contact: " + service.contact_email;
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + service.status.toUpperCase();
+
+    item.append(title, details, description, email, status);
+
+    if (service.status === "pending") {
+      const approve = document.createElement("button");
+      approve.textContent = "Approve";
+      approve.style.background = "#16834a";
+      approve.style.marginRight = "8px";
+      approve.onclick = () => updateServiceStatus(service.id, "approved");
+
+      const reject = document.createElement("button");
+      reject.textContent = "Reject";
+      reject.style.background = "#c0392b";
+      reject.onclick = () => updateServiceStatus(service.id, "rejected");
+
+      item.append(approve, reject);
+    }
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.style.background = "#c0392b";
+    remove.style.marginLeft = "8px";
+    remove.onclick = () => deleteService(service.id);
+
+    item.appendChild(remove);
+    list.appendChild(item);
+  });
+}
+
+async function updateServiceStatus(id, newStatus) {
+  const { error } = await supabaseClient
+    .from("service_listings")
+    .update({ status: newStatus })
+    .eq("id", id);
+
+  if (error) {
+    alert("Error: " + error.message);
+    return;
+  }
+
+  alert("Service status updated to " + newStatus + ".");
+  loadAdminServices();
+}
+
+async function deleteService(id) {
+  if (!confirm("Are you sure you want to delete this service?")) {
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("service_listings")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Delete failed: " + error.message);
+    return;
+  }
+
+  alert("Service deleted successfully.");
+  loadAdminServices();
+}
+
 loadSocialLinks();
 
 checkAdmin();

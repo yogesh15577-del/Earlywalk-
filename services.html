@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EARLYWALK | Service Marketplace</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071426;
+  color: #f5f8ff;
+}
+header {
+  background: #10243e;
+  padding: 25px 15px;
+  text-align: center;
+}
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 22px;
+}
+.intro {
+  text-align: center;
+  padding: 25px 10px;
+}
+.intro p { color: #bdcada; }
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border-radius: 7px;
+  border: 1px solid #52647b;
+  font-size: 15px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+.card {
+  background: #142b47;
+  border: 1px solid #29415e;
+  padding: 20px;
+  border-radius: 12px;
+}
+.card h3 { color: #75bdff; }
+.category { color: #9eafc3; font-size: 13px; }
+.price {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #91a6bd;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>∞ EARLYWALK</h1>
+  <p>Service Marketplace</p>
+</header>
+
+<main>
+
+<section class="intro">
+  <h2>Discover Digital Services</h2>
+  <p>Find creative services and skilled people from around the world.</p>
+</section>
+
+<input
+  type="search"
+  id="searchServices"
+  placeholder="Search services..."
+>
+
+<select id="categoryFilter">
+  <option value="">All Categories</option>
+  <option>Article & Blog Writing</option>
+  <option>Social Media Content</option>
+  <option>Video Scripts</option>
+  <option>Graphic & Creative Content</option>
+  <option>Other</option>
+</select>
+
+<p id="serviceMessage">Loading available services...</p>
+
+<div class="grid" id="servicesList"></div>
+
+</main>
+
+<footer>
+  <strong>EARLYWALK</strong>
+  <p>Always One Step Ahead.</p>
+  <a href="index.html" style="color:#75bdff;">Back to Home</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://elkfvdevskudldnxgkqq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4Yf40bnptXQZX2xfXLOjYQ_EwEidowp";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let allServices = [];
+
+async function loadServices() {
+  const message = document.getElementById("serviceMessage");
+  message.textContent = "Loading available services...";
+
+  const { data, error } = await supabaseClient
+    .from("approved_services")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    message.textContent = "Unable to load services: " + error.message;
+    return;
+  }
+
+  allServices = data || [];
+  displayServices(allServices);
+}
+
+function displayServices(services) {
+  const container = document.getElementById("servicesList");
+  const message = document.getElementById("serviceMessage");
+
+  container.replaceChildren();
+
+  if (!services.length) {
+    message.textContent = "No approved services available yet.";
+    return;
+  }
+
+  message.textContent = services.length + " services available.";
+
+  services.forEach(service => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = service.title;
+
+    const category = document.createElement("p");
+    category.className = "category";
+    category.textContent = service.category;
+
+    const description = document.createElement("p");
+    description.textContent = service.description;
+
+    const price = document.createElement("p");
+    price.className = "price";
+    price.textContent = service.currency + " " + service.price;
+
+    card.append(title, category, description, price);
+    container.appendChild(card);
+  });
+}
+
+function filterServices() {
+  const search = document.getElementById("searchServices").value.toLowerCase();
+  const category = document.getElementById("categoryFilter").value;
+
+  const filtered = allServices.filter(service =>
+    service.title.toLowerCase().includes(search) &&
+    (!category || service.category === category)
+  );
+
+  displayServices(filtered);
+}
+
+document.getElementById("searchServices")
+  .addEventListener("input", filterServices);
+
+document.getElementById("categoryFilter")
+  .addEventListener("change", filterServices);
+
+loadServices();
+</script>
+
+</body>
+</html>

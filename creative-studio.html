@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>EARLYWALK Creative Studio</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#26364d;--text:#eef4ff;--muted:#9fb0c7;--accent:#62d6b5;--accent2:#8da8ff;--danger:#ff8e8e}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#101b2b 55%,#0d1726);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.shell{max-width:1440px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--accent),#7da6ff);display:grid;place-items:center;color:#071321;font-weight:900;font-size:20px}.brand h1{font-size:20px;margin:0;letter-spacing:.4px}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:10px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#071a19;font-weight:750}.btn:hover{filter:brightness(1.1)}.hero{padding:24px;border:1px solid var(--line);border-radius:18px;background:radial-gradient(circle at 90% 0%,#24435a 0,transparent 38%),var(--panel);margin-bottom:18px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.5px}.hero h2{font-size:clamp(24px,4vw,36px);line-height:1.12;margin:8px 0}.hero p{color:var(--muted);max-width:720px;margin:8px 0 0}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:18px}.side,.workspace,.card{background:rgba(18,29,46,.94);border:1px solid var(--line);border-radius:16px}.side{padding:12px;height:max-content;position:sticky;top:12px}.navlabel{color:var(--muted);font-size:10px;letter-spacing:1.4px;font-weight:800;padding:10px 10px 6px}.navbtn{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--muted);padding:11px;border-radius:10px;text-align:left;margin:2px 0}.navbtn.active,.navbtn:hover{background:#21344a;color:var(--text)}.navbtn.active{box-shadow:inset 3px 0 var(--accent)}.navicon{width:23px;text-align:center;font-size:17px}.workspace{padding:22px;min-height:560px}.view{display:none}.view.active{display:block}.viewhead{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:20px}.viewhead h3{font-size:23px;margin:0}.viewhead p{margin:4px 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{padding:17px}.card h4{margin:0 0 6px;font-size:16px}.card p,.muted{color:var(--muted);font-size:13px}.launch{display:flex;flex-direction:column;gap:8px;min-height:150px}.launch .symbol{font-size:25px}.launch button{margin-top:auto;align-self:flex-start}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field textarea,.field select{width:100%;background:#0c1625;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px;outline:none}.field textarea{min-height:140px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.preview{background:#080e18;border:1px dashed #40516a;border-radius:12px;min-height:210px;display:grid;place-items:center;overflow:hidden;padding:12px}.preview img,.preview video{max-width:100%;max-height:430px}.preview audio{width:100%}canvas{max-width:100%;height:auto;background:#101827;border-radius:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.project-list{display:grid;gap:9px}.project{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0d1828;border:1px solid var(--line);border-radius:10px;padding:12px}.project small{color:var(--muted)}.notice{padding:12px;border-radius:10px;background:#132d31;border:1px solid #28534e;color:#b9f4e4;font-size:13px;margin:12px 0}.warning{background:#30271a;border-color:#68512a;color:#f6dfad}.empty{color:var(--muted);text-align:center;padding:24px}.footer{color:var(--muted);font-size:12px;text-align:center;padding:22px 0 4px}
+@media(max-width:800px){.shell{padding:13px}.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto;gap:4px;padding:7px}.navlabel{display:none}.navbtn{white-space:nowrap;width:auto;min-width:max-content;padding:9px}.workspace{padding:15px;min-height:500px}.hero{padding:18px}.top{align-items:flex-start}.grid{grid-template-columns:1fr}.viewhead{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">E</div><div><h1>EARLYWALK</h1><p>CREATIVE STUDIO · ALWAYS ONE STEP AHEAD</p></div></div>
+ <div class="top-actions"><button class="btn" id="homeBtn">← Website</button><button class="btn primary" id="newProjectBtn">＋ New project</button></div>
+</header>
+<section class="hero">
+ <div class="eyebrow">YOUR CREATIVE WORKSPACE</div>
+ <h2>Make something extraordinary.</h2>
+ <p>One workspace for video, design, writing and audio. Start with your own media, create a project and keep your work organised.</p>
+</section>
+<div class="layout">
+ <aside class="side" aria-label="Studio navigation">
+  <div class="navlabel">WORKSPACE</div>
+  <button class="navbtn active" data-view="overview"><span class="navicon">⌂</span>Overview</button>
+  <button class="navbtn" data-view="video"><span class="navicon">▶</span>Video Studio</button>
+  <button class="navbtn" data-view="design"><span class="navicon">▧</span>Design Studio</button>
+  <button class="navbtn" data-view="writer"><span class="navicon">✎</span>AI Writer</button>
+  <button class="navbtn" data-view="audio"><span class="navicon">♫</span>Audio Studio</button>
+  <button class="navbtn" data-view="assistant"><span class="navicon">✧</span>AI Assistant</button>
+  <div class="navlabel">LIBRARY</div>
+  <button class="navbtn" data-view="projects"><span class="navicon">▤</span>My Projects</button>
+ </aside>
+ <main class="workspace">
+  <section class="view active" id="overview">
+   <div class="viewhead"><div><h3>Welcome to Creative Studio</h3><p>Your tools, projects and ideas in one place.</p></div></div>
+   <div class="grid">
+    <article class="card launch"><div class="symbol">▶</div><h4>Video Studio</h4><p>Import a video, preview it and prepare a project for editing.</p><button class="btn" data-go="video">Open workspace →</button></article>
+    <article class="card launch"><div class="symbol">▧</div><h4>Design Studio</h4><p>Upload an image, add text, apply basic filters and export your design.</p><button class="btn" data-go="design">Open workspace →</button></article>
+    <article class="card launch"><div class="symbol">✎</div><h4>AI Writer</h4><p>Draft articles, scripts, captions and ideas with guided templates.</p><button class="btn" data-go="writer">Open workspace →</button></article>
+    <article class="card launch"><div class="symbol">♫</div><h4>Audio Studio</h4><p>Import and listen to audio files while organising audio projects.</p><button class="btn" data-go="audio">Open workspace →</button></article>
+   </div>
+   <div class="notice warning">This is the first working foundation. Advanced multi-track editing, AI generation and cloud project sync will be added in later development stages. Your current projects are stored in this browser on this device.</div>
+  </section>
+
+  <section class="view" id="video">
+   <div class="viewhead"><div><h3>Video Studio</h3><p>Import and preview a video. Set a trim range and save project details.</p></div></div>
+   <div class="field"><label for="videoFile">Choose video file</label><input type="file" id="videoFile" accept="video/*"></div>
+   <div class="preview" id="videoPreview"><span class="muted">Your video preview will appear here.</span></div>
+   <div class="grid">
+    <div class="field"><label for="videoStart">Trim start (seconds)</label><input id="videoStart" type="number" min="0" step=".1" value="0"></div>
+    <div class="field"><label for="videoEnd">Trim end (seconds)</label><input id="videoEnd" type="number" min="0" step=".1" placeholder="Video duration"></div>
+   </div>
+   <div class="actions"><button class="btn" id="setVideoEnd">Use full duration</button><button class="btn primary" id="saveVideoProject">Save video project</button></div>
+   <div class="notice">Current capability: local video preview and trim-point planning. Exporting a trimmed video and multi-track editing are not enabled in this foundation build.</div>
+  </section>
+
+  <section class="view" id="design">
+   <div class="viewhead"><div><h3>Design Studio</h3><p>Create a simple image design with text and visual adjustments.</p></div></div>
+   <div class="field"><label for="imageFile">Upload image</label><input type="file" id="imageFile" accept="image/*"></div>
+   <div class="preview" id="imagePreview"><span class="muted">Upload an image to start designing.</span></div>
+   <div class="grid">
+    <div class="field"><label for="designText">Text overlay</label><input id="designText" type="text" placeholder="Type your title"></div>
+    <div class="field"><label for="textColor">Text colour</label><input id="textColor" type="color" value="#ffffff"></div>
+    <div class="field"><label for="filter">Image filter</label><select id="filter"><option value="none">Original</option><option value="grayscale(1)">Black & white</option><option value="sepia(1)">Sepia</option><option value="contrast(1.25) saturate(1.2)">Contrast + colour</option><option value="brightness(1.15)">Bright</option></select></div>
+    <div class="field"><label for="fontSize">Text size</label><input id="fontSize" type="number" min="12" max="120" value="42"></div>
+   </div>
+   <div class="actions"><button class="btn" id="applyDesign">Update design</button><button class="btn primary" id="downloadDesign">Download PNG</button><button class="btn" id="saveDesignProject">Save project</button></div>
+   <canvas id="designCanvas" width="1200" height="800" hidden></canvas>
+  </section>
+
+  <section class="view" id="writer">
+   <div class="viewhead"><div><h3>AI Writer</h3><p>Build a first draft with structured writing templates.</p></div></div>
+   <div class="field"><label for="writeType">What are you creating?</label><select id="writeType"><option value="article">Article / blog post</option><option value="caption">Social media caption</option><option value="video">Video script</option><option value="product">Product description</option><option value="hashtags">Hashtag ideas</option></select></div>
+   <div class="field"><label for="writeTopic">Topic or brief</label><input id="writeTopic" placeholder="Example: 5 useful AI skills for beginners"></div>
+   <div class="field"><label for="writeAudience">Target audience (optional)</label><input id="writeAudience" placeholder="Example: beginners, small businesses"></div>
+   <div class="actions"><button class="btn primary" id="makeDraft">Create draft template</button><button class="btn" id="copyDraft">Copy text</button><button class="btn" id="saveDraft">Save project</button></div>
+   <div class="field"><label for="draftOutput">Your draft (editable)</label><textarea id="draftOutput" placeholder="Your writing draft will appear here."></textarea></div>
+   <div class="notice">This initial writer uses guided templates, not an AI model. A real AI writing assistant will require a securely connected AI service; secret API keys must never be placed in this page's browser code.</div>
+  </section>
+
+  <section class="view" id="audio">
+   <div class="viewhead"><div><h3>Audio Studio</h3><p>Import, listen to and organise audio assets.</p></div></div>
+   <div class="field"><label for="audioFile">Choose audio file</label><input type="file" id="audioFile" accept="audio/*"></div>
+   <div class="preview" id="audioPreview"><span class="muted">Your audio player will appear here.</span></div>
+   <div class="field"><label for="audioName">Project / track name</label><input id="audioName" placeholder="My audio project"></div>
+   <div class="actions"><button class="btn primary" id="saveAudioProject">Save audio project</button></div>
+   <div class="notice">Current capability: audio playback and project organisation. Recording, waveform editing, effects and audio export are planned for a later stage.</div>
+  </section>
+
+  <section class="view" id="assistant">
+   <div class="viewhead"><div><h3>AI Assistant</h3><p>Plan your next creative project.</p></div></div>
+   <div class="card">
+    <h4>Creative brief builder</h4>
+    <div class="field"><label for="assistantGoal">What do you want to create?</label><textarea id="assistantGoal" placeholder="Describe your idea, audience and desired result."></textarea></div>
+    <div class="actions"><button class="btn primary" id="buildBrief">Build project brief</button><button class="btn" id="saveBrief">Save brief</button></div>
+    <div class="field"><label for="briefOutput">Project brief</label><textarea id="briefOutput" placeholder="Your structured brief will appear here."></textarea></div>
+    <p class="muted">The assistant currently organises your instructions into a brief. AI-powered suggestions will be connected in a later release.</p>
+   </div>
+  </section>
+
+  <section class="view" id="projects">
+   <div class="viewhead"><div><h3>My Projects</h3><p>Projects saved in this browser.</p></div><button class="btn" id="refreshProjects">Refresh</button></div>
+   <div class="project-list" id="projectList"><div class="empty">No projects saved yet. Start creating in a workspace.</div></div>
+   <div class="notice warning">Browser storage is device-specific and can be cleared by browser settings. This is not cloud backup. Supabase project sync will be connected after the existing website configuration is checked.</div>
+  </section>
+ </main>
+</div>
+<div class="footer">EARLYWALK Creative Studio · Prototype foundation · Always One Step Ahead</div>
+</div>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const navButtons = [...document.querySelectorAll('.navbtn')];
+ function openView(name){
+   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));
+   navButtons.forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+   if(name==='projects') renderProjects();
+   window.scrollTo({top:0,behavior:'smooth'});
+ }
+ navButtons.forEach(b=>b.addEventListener('click',()=>openView(b.dataset.view)));
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.go)));
+ $('newProjectBtn').addEventListener('click',()=>openView('writer'));
+ $('homeBtn').addEventListener('click',()=>{ if(document.referrer){history.back()} else {location.href='index.html'}; });
+
+ const KEY='earlywalk_creative_studio_projects_v1';
+ function getProjects(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+ function saveProject(type,title,details){
+   const projects=getProjects();
+   projects.unshift({id:Date.now(),type,title:title||'Untitled project',details:details||'',savedAt:new Date().toISOString()});
+   localStorage.setItem(KEY,JSON.stringify(projects.slice(0,100)));
+   alert('Project details saved in this browser.');
+ }
+ function renderProjects(){
+   const list=$('projectList'), projects=getProjects();
+   list.innerHTML='';
+   if(!projects.length){list.innerHTML='<div class="empty">No projects saved yet. Start creating in a workspace.</div>';return}
+   projects.forEach(p=>{
+     const item=document.createElement('div');item.className='project';
+     const info=document.createElement('div');
+     const title=document.createElement('strong');title.textContent=p.title;
+     const meta=document.createElement('div');const small=document.createElement('small');small.textContent=p.type+' · '+new Date(p.savedAt).toLocaleString();meta.appendChild(small);
+     info.append(title,meta);
+     const del=document.createElement('button');del.className='btn';del.textContent='Delete';
+     del.addEventListener('click',()=>{if(confirm('Delete this saved project record?')){localStorage.setItem(KEY,JSON.stringify(getProjects().filter(x=>x.id!==p.id)));renderProjects()}});
+     item.append(info,del);list.appendChild(item);
+   });
+ }
+ $('refreshProjects').addEventListener('click',renderProjects);
+
+ let currentVideo=null, videoDuration=0;
+ $('videoFile').addEventListener('change',e=>{
+   const file=e.target.files[0];if(!file)return;
+   if(currentVideo)URL.revokeObjectURL(currentVideo);
+   currentVideo=URL.createObjectURL(file);
+   const v=document.createElement('video');v.src=currentVideo;v.controls=true;v.playsInline=true;
+   v.addEventListener('loadedmetadata',()=>{videoDuration=v.duration;$('videoEnd').value=videoDuration.toFixed(1)});
+   $('videoPreview').replaceChildren(v);
+   $('videoStart').value=0;$('videoEnd').placeholder='Loading duration…';
+ });
+ $('setVideoEnd').addEventListener('click',()=>{if(videoDuration)$('videoEnd').value=videoDuration.toFixed(1)});
+ $('saveVideoProject').addEventListener('click',()=>{
+   const file=$('videoFile').files[0];if(!file){alert('Please choose a video first.');return}
+   const start=Number($('videoStart').value||0),end=Number($('videoEnd').value||videoDuration);
+   if(start<0||end<=start||end>videoDuration+0.1){alert('Check the trim start and end values.');return}
+   saveProject('Video',file.name,`Trim plan: ${start}s to ${end}s · Original file: ${file.name}`);
+ });
+
+ let sourceImage=null;
+ $('imageFile').addEventListener('change',e=>{
+   const file=e.target.files[0];if(!file)return;
+   const img=new Image();img.onload=()=>{sourceImage=img;drawDesign();};img.src=URL.createObjectURL(file);
+ });
+ function drawDesign(){
+   if(!sourceImage){$('imagePreview').innerHTML='<span class="muted">Upload an image to start designing.</span>';return}
+   const c=$('designCanvas'),ctx=c.getContext('2d');
+   const scale=Math.min(1200/sourceImage.width,800/sourceImage.height);
+   c.width=Math.round(sourceImage.width*scale);c.height=Math.round(sourceImage.height*scale);
+   ctx.filter=$('filter').value;ctx.drawImage(sourceImage,0,0,c.width,c.height);ctx.filter='none';
+   const text=$('designText').value.trim();
+   if(text){
+     const size=Math.max(12,Math.min(120,Number($('fontSize').value)||42))*scale;
+     ctx.font=`700 ${size}px system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+     ctx.lineWidth=Math.max(2,size*.07);ctx.strokeStyle='rgba(0,0,0,.65)';ctx.fillStyle=$('textColor').value;
+     ctx.strokeText(text,c.width/2,c.height*.82,c.width*.9);ctx.fillText(text,c.width/2,c.height*.82,c.width*.9);
+   }
+   $('imagePreview').replaceChildren(c);c.hidden=false;
+ }
+ $('applyDesign').addEventListener('click',drawDesign);
+ $('filter').addEventListener('change',()=>{if(sourceImage)drawDesign()});
+ $('downloadDesign').addEventListener('click',()=>{
+   if(!sourceImage){alert('Please upload an image first.');return}
+   drawDesign();const a=document.createElement('a');a.download='earlywalk-design.png';a.href=$('designCanvas').toDataURL('image/png');a.click();
+ });
+ $('saveDesignProject').addEventListener('click',()=>{
+   if(!sourceImage){alert('Please upload an image first.');return}
+   saveProject('Design',$('designText').value.trim()||$('imageFile').files[0].name,`Image: ${$('imageFile').files[0].name}; Filter: ${$('filter').value}`);
+ });
+
+ $('makeDraft').addEventListener('click',()=>{
+   const topic=$('writeTopic').value.trim();if(!topic){alert('Enter a topic or brief first.');return}
+   const audience=$('writeAudience').value.trim()||'your intended audience';
+   const type=$('writeType').value;
+   const templates={
+    article:`# ${topic}\n\n## Introduction\nIntroduce ${topic} and explain why it matters to ${audience}.\n\n## Key points\n1. Explain the first important idea with a practical example.\n2. Describe the next useful insight, including steps readers can try.\n3. Address a common challenge or misconception.\n\n## Practical takeaways\nSummarise three actions readers can take next.\n\n## Conclusion\nRestate the central message and invite readers to learn more.`,
+    caption:`${topic}\n\nA useful idea for ${audience}: start small, focus on quality and keep improving.\n\nWhat is your experience? Share it in the comments.\n\n#${topic.replace(/[^a-z0-9]/gi,'')} #EARLYWALK #LearnCreateGrow`,
+    video:`VIDEO SCRIPT: ${topic}\n\nHOOK (0–5 sec)\nOpen with a question or surprising statement about ${topic}.\n\nMAIN SECTION\nExplain the problem, share 2–3 useful points and demonstrate one practical example for ${audience}.\n\nCLOSING\nSummarise the key lesson and invite viewers to follow for more.`,
+    product:`PRODUCT: ${topic}\n\nOVERVIEW\nA clear description of what this product is and who it helps (${audience}).\n\nKEY BENEFITS\n• Benefit one: describe the value.\n• Benefit two: explain how it saves time or solves a problem.\n• Benefit three: describe what makes it useful.\n\nWHAT'S INCLUDED\nList the exact contents, format and delivery details before publishing.\n\nNOTE\nOnly include features and claims that are accurate and verifiable.`,
+    hashtags:`Suggested hashtag directions for ${topic}:\n#${topic.replace(/[^a-z0-9]/gi,'')}\n#EARLYWALK\n#DigitalSkills\n#AICreativity\n#ContentCreation\n#LearnAndGrow\n\nCheck each hashtag's relevance and audience before publishing.`
+   };
+   $('draftOutput').value=templates[type];
+ });
+ $('copyDraft').addEventListener('click',async()=>{const t=$('draftOutput').value;if(!t){alert('There is no draft to copy.');return}try{await navigator.clipboard.writeText(t);alert('Draft copied.')}catch(e){$('draftOutput').select();alert('Select the text and copy it manually.')}});
+ $('saveDraft').addEventListener('click',()=>{const t=$('draftOutput').value.trim();if(!t){alert('Create or enter a draft first.');return}saveProject('Writing',$('writeTopic').value.trim()||'Writing draft',t)});
+
+ let audioUrl=null;
+ $('audioFile').addEventListener('change',e=>{
+   const file=e.target.files[0];if(!file)return;
+   if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(file);
+   const audio=document.createElement('audio');audio.controls=true;audio.src=audioUrl;
+   $('audioPreview').replaceChildren(audio);$('audioName').value=file.name.replace(/\.[^.]+$/,'');
+ });
+ $('saveAudioProject').addEventListener('click',()=>{
+   const file=$('audioFile').files[0];if(!file){alert('Please choose an audio file first.');return}
+   saveProject('Audio',$('audioName').value.trim()||file.name,`Audio asset: ${file.name}`);
+ });
+
+ $('buildBrief').addEventListener('click',()=>{
+   const goal=$('assistantGoal').value.trim();if(!goal){alert('Describe your creative idea first.');return}
+   $('briefOutput').value=`EARLYWALK CREATIVE PROJECT BRIEF\n\nGOAL\n${goal}\n\nAUDIENCE\nWho should this help or reach?\n\nDELIVERABLES\nWhat exact files or outputs need to be created?\n\nSTYLE AND FORMAT\nDescribe the tone, visual direction, dimensions and platform.\n\nRESOURCES\nList supplied text, images, video, audio and references.\n\nSUCCESS CHECK\nDefine how you will judge quality and completion.\n\nNEXT ACTIONS\n1. Confirm the brief and scope.\n2. Prepare the required assets.\n3. Create and review a first version.\n4. Revise and export the final work.`;
+ });
+ $('saveBrief').addEventListener('click',()=>{const t=$('briefOutput').value.trim();if(!t){alert('Build a brief first.');return}saveProject('Project brief','Creative project brief',t)});
+})();
+</script>
+</body>
+</html>

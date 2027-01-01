@@ -94,6 +94,296 @@
     </div>
   </section>
 
+<section class="card" id="earlywalkVideoStudio" style="background:#071426;color:white;padding:22px;border-radius:16px;">
+
+  <div style="text-align:center;">
+    <div style="color:#60a5fa;font-size:12px;letter-spacing:3px;">EARLYWALK CREATIVE TECHNOLOGY</div>
+    <h1 style="color:white;">AI VIDEO STUDIO</h1>
+    <p style="color:#a9bdd5;">Create. Edit. Transform. Publish.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px;">
+
+    <button onclick="showVideoWorkspace('ai')" class="studioTab">
+      ✨ AI VIDEO GENERATOR
+    </button>
+
+    <button onclick="showVideoWorkspace('editor')" class="studioTab">
+      🎬 VIDEO EDITOR
+    </button>
+
+  </div>
+
+  <div id="aiWorkspace" style="margin-top:25px;">
+
+    <h2 style="color:white;">AI Video Generator</h2>
+    <p style="color:#a9bdd5;">Turn your ideas into cinematic videos.</p>
+
+    <label>Describe your video</label>
+
+    <textarea id="aiVideoPrompt"
+      placeholder="Describe your scene, characters, environment, camera movements and visual style..."
+      style="width:100%;height:130px;padding:12px;margin-top:10px;border-radius:8px;box-sizing:border-box;"></textarea>
+
+    <label style="display:block;margin-top:18px;">Generation Mode</label>
+
+    <select id="aiVideoMode" style="width:100%;padding:12px;margin-top:8px;">
+      <option value="text">Text to Video</option>
+      <option value="image">Image to Video</option>
+      <option value="character">Character Reference Video</option>
+    </select>
+
+    <label style="display:block;margin-top:18px;">Video Format</label>
+
+    <select id="aiVideoRatio" style="width:100%;padding:12px;margin-top:8px;">
+      <option value="16:9">16:9 Landscape</option>
+      <option value="9:16">9:16 Vertical</option>
+      <option value="1:1">1:1 Square</option>
+    </select>
+
+    <label style="display:block;margin-top:18px;">Visual Style</label>
+
+    <select id="aiVideoStyle" style="width:100%;padding:12px;margin-top:8px;">
+      <option>Cinematic Realistic</option>
+      <option>Documentary</option>
+      <option>Commercial</option>
+      <option>Animation</option>
+      <option>Fantasy</option>
+      <option>Professional Social Media</option>
+    </select>
+
+    <label style="display:block;margin-top:18px;">Reference Image</label>
+    <input type="file" id="aiReferenceImage" accept="image/*" style="display:block;margin-top:10px;">
+
+    <button onclick="prepareAIVideo()" class="studioAction">
+      ✨ Prepare AI Video
+    </button>
+
+    <p id="aiVideoMessage" style="color:#93c5fd;"></p>
+
+  </div>
+
+  <div id="editorWorkspace" style="display:none;margin-top:25px;">
+
+    <h2 style="color:white;">Professional Video Editor</h2>
+
+    <label>Upload Videos</label>
+
+    <input type="file" id="editorVideoUpload"
+      accept="video/*" multiple style="display:block;margin-top:10px;">
+
+    <video id="editorPreview" controls playsinline
+      style="width:100%;display:none;background:black;margin-top:20px;border-radius:10px;"></video>
+
+    <div id="editorClipList" style="margin-top:15px;"></div>
+
+    <h3 style="color:white;margin-top:25px;">Editing Tools</h3>
+
+    <div class="editorTools">
+      <button onclick="setPlaybackRate(0.5)">Slow Motion</button>
+      <button onclick="setPlaybackRate(1)">Normal Speed</button>
+      <button onclick="setPlaybackRate(2)">2x Speed</button>
+      <button onclick="toggleMute()">Mute / Unmute</button>
+      <button onclick="splitVideo()">Split at Playhead</button>
+    </div>
+
+    <label style="display:block;margin-top:20px;">Add Text Overlay</label>
+
+    <input type="text" id="videoOverlayText"
+      placeholder="Enter title or subtitle"
+      style="width:100%;padding:12px;box-sizing:border-box;margin-top:8px;">
+
+    <button onclick="addVideoText()" class="studioAction">
+      Add Text
+    </button>
+
+    <div id="videoTextPreview"
+      style="padding:15px;background:#132b49;margin-top:12px;border-radius:8px;color:white;">
+      Text preview will appear here.
+    </div>
+
+    <label style="display:block;margin-top:20px;">Background Music</label>
+    <input type="file" id="editorMusicUpload" accept="audio/*" style="margin-top:10px;">
+
+    <audio id="editorAudio" controls style="width:100%;margin-top:12px;display:none;"></audio>
+
+    <h3 style="color:white;margin-top:25px;">Export Settings</h3>
+
+    <select id="editorRatio" style="width:100%;padding:12px;">
+      <option value="16:9">16:9 Landscape</option>
+      <option value="9:16">9:16 Vertical</option>
+      <option value="1:1">1:1 Square</option>
+    </select>
+
+    <button onclick="exportNotice()" class="studioAction">
+      Export Video
+    </button>
+
+    <p id="editorMessage" style="color:#93c5fd;"></p>
+
+  </div>
+
+</section>
+
+<style>
+.studioTab {
+  background:#17385d;
+  color:white;
+  border:1px solid #315579;
+  padding:16px 8px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.studioAction {
+  display:block;
+  width:100%;
+  padding:15px;
+  margin-top:20px;
+  background:#2563eb;
+  color:white;
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.editorTools {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:15px;
+}
+.editorTools button {
+  padding:12px 5px;
+  background:#17385d;
+  color:white;
+  border:1px solid #315579;
+  border-radius:8px;
+}
+</style>
+
+<script>
+let editorVideoURL = null;
+let musicURL = null;
+let editorFiles = [];
+
+function showVideoWorkspace(mode) {
+  document.getElementById("aiWorkspace").style.display =
+    mode === "ai" ? "block" : "none";
+
+  document.getElementById("editorWorkspace").style.display =
+    mode === "editor" ? "block" : "none";
+}
+
+function prepareAIVideo() {
+  const prompt = document.getElementById("aiVideoPrompt").value.trim();
+  const message = document.getElementById("aiVideoMessage");
+
+  if (!prompt) {
+    message.textContent = "Please describe your video first.";
+    return;
+  }
+
+  const settings = {
+    prompt: prompt,
+    mode: document.getElementById("aiVideoMode").value,
+    ratio: document.getElementById("aiVideoRatio").value,
+    style: document.getElementById("aiVideoStyle").value
+  };
+
+  message.textContent =
+    "Your video settings are prepared. AI generation API integration is the next step.";
+
+  console.log("AI Video Settings:", settings);
+}
+
+document.getElementById("editorVideoUpload")
+.addEventListener("change", function() {
+
+  editorFiles = Array.from(this.files || []).filter(
+    file => file.type.startsWith("video/")
+  );
+
+  const list = document.getElementById("editorClipList");
+  list.innerHTML = "";
+
+  editorFiles.forEach((file, index) => {
+    const button = document.createElement("button");
+    button.textContent = "Clip " + (index + 1) + ": " + file.name;
+    button.style.cssText =
+      "display:block;width:100%;padding:12px;margin:8px 0;background:#17385d;color:white;border:0;border-radius:8px;text-align:left;";
+
+    button.onclick = () => loadEditorVideo(file);
+    list.appendChild(button);
+  });
+
+  if (editorFiles.length > 0) {
+    loadEditorVideo(editorFiles[0]);
+  }
+});
+
+function loadEditorVideo(file) {
+  const preview = document.getElementById("editorPreview");
+
+  if (editorVideoURL) URL.revokeObjectURL(editorVideoURL);
+
+  editorVideoURL = URL.createObjectURL(file);
+  preview.src = editorVideoURL;
+  preview.style.display = "block";
+
+  document.getElementById("editorMessage").textContent =
+    "Video loaded: " + file.name;
+}
+
+function setPlaybackRate(rate) {
+  const video = document.getElementById("editorPreview");
+  if (video.src) video.playbackRate = rate;
+}
+
+function toggleMute() {
+  const video = document.getElementById("editorPreview");
+  if (video.src) video.muted = !video.muted;
+}
+
+function splitVideo() {
+  const video = document.getElementById("editorPreview");
+
+  if (!video.src) {
+    alert("Upload a video first.");
+    return;
+  }
+
+  document.getElementById("editorMessage").textContent =
+    "Playhead position: " + video.currentTime.toFixed(2) +
+    " seconds. Timeline splitting will be implemented in the editing engine.";
+}
+
+function addVideoText() {
+  const text = document.getElementById("videoOverlayText").value.trim();
+
+  document.getElementById("videoTextPreview").textContent =
+    text || "Please enter some text.";
+}
+
+document.getElementById("editorMusicUpload")
+.addEventListener("change", function() {
+  if (!this.files.length) return;
+
+  if (musicURL) URL.revokeObjectURL(musicURL);
+
+  musicURL = URL.createObjectURL(this.files[0]);
+
+  const audio = document.getElementById("editorAudio");
+  audio.src = musicURL;
+  audio.style.display = "block";
+});
+
+function exportNotice() {
+  document.getElementById("editorMessage").textContent =
+    "Export engine will be connected in the next development stage.";
+}
+</script>
+
   
 <section class="card">
   <h2>Create a Service</h2>

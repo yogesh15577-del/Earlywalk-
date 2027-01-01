@@ -172,7 +172,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
  }
  $('refreshProjects').addEventListener('click',renderProjects);
 
- let currentVideo=null, videoDuration=0;
+ let currentVideo=null, videoDuration=0, videoPlayer=null;
  function formatVideoTime(seconds){
   if(!Number.isFinite(seconds)) return "00:00";
   const mins=Math.floor(seconds/60);

@@ -168,6 +168,30 @@ function displayServices(services) {
     price.textContent = service.currency + " " + service.price;
 
     card.append(title, category, description, price);
+
+// Email contact button
+const emailButton = document.createElement("a");
+emailButton.textContent = "Contact by Email";
+emailButton.href = "mailto:" + service.contact_email;
+emailButton.className = "button";
+card.appendChild(emailButton);
+
+// WhatsApp contact button
+const whatsappButton = document.createElement("a");
+whatsappButton.textContent = "Contact on WhatsApp";
+
+const phone = (service.whatsapp_number || "").replace(/\D/g, "");
+
+whatsappButton.href =
+  "https://wa.me/" + phone +
+  "?text=" + encodeURIComponent(
+    "Hello, I found your service on EARLYWALK."
+  );
+
+whatsappButton.target = "_blank";
+whatsappButton.rel = "noopener noreferrer";
+whatsappButton.className = "button";
+card.appendChild(whatsappButton);
     container.appendChild(card);
   });
 }

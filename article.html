@@ -89,6 +89,32 @@
 </div>
   
   <div class="content" id="content"></div>
+  <div class="content" id="content"></div>
+
+<!-- WhatsApp Share Button -->
+<div style="margin:20px 0;">
+  <button
+    id="whatsappShare"
+    style="background:#25D366;color:white;border:none;padding:12px 20px;border-radius:8px;font-size:16px;cursor:pointer;">
+    Share Article on WhatsApp
+  </button>
+</div>
+
+<script>
+document.getElementById("whatsappShare")
+.addEventListener("click", function () {
+  const title = document.title;
+  const url = window.location.href;
+
+  const message = "Read this article on EARLYWALK: " + title + " " + url;
+
+  window.open(
+    "https://wa.me/?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+});
+</script>
+
 <h2>Related Articles</h2>
 
 <div id="relatedArticles">

@@ -122,6 +122,35 @@ Checking administrator access...
     Loading articles...
   </div>
 </div>
+  
+<div class="card" style="margin:20px 0;">
+  <h2>🌐 Social Media Management</h2>
+
+  <input
+    id="socialPlatform"
+    type="text"
+    placeholder="Platform (Facebook, Instagram, YouTube)"
+    style="width:100%;padding:12px;margin:12px 0;color:#111;border-radius:6px;"
+  >
+
+  <input
+    id="socialUrl"
+    type="url"
+    placeholder="Social Media Profile URL"
+    style="width:100%;padding:12px;margin-bottom:12px;color:#111;border-radius:6px;"
+  >
+
+  <button onclick="saveSocialLink()">Save Social Link</button>
+
+  <p id="socialMessage" style="margin-top:12px;"></p>
+
+  <h3 style="margin-top:20px;">Your Social Media Links</h3>
+
+  <div id="socialLinkList" style="margin-top:12px;">
+    Loading social links...
+  </div>
+</div>
+
 <div class="grid">
 <div class="card">
 <h3>👥 Members</h3>
@@ -360,6 +389,118 @@ async function deleteBlogPost(id) {
   alert("Article deleted.");
   loadAdminBlogs();
 }
+
+async function saveSocialLink() {
+  const platform = document.getElementById("socialPlatform").value.trim();
+  const url = document.getElementById("socialUrl").value.trim();
+  const message = document.getElementById("socialMessage");
+
+  if (!platform || !url) {
+    message.textContent = "Enter platform and URL.";
+    return;
+  }
+
+  try {
+    const parsedUrl = new URL(url);
+
+    if (parsedUrl.protocol !== "https:") {
+      message.textContent = "Please use a secure HTTPS URL.";
+      return;
+    }
+  } catch {
+    message.textContent = "Please enter a valid URL.";
+    return;
+  }
+
+  message.textContent = "Saving...";
+
+  const { error } = await supabaseClient
+    .from("social_links")
+    .upsert(
+      { platform, url },
+      { onConflict: "platform" }
+    );
+
+  if (error) {
+    message.textContent = "Error: " + error.message;
+    return;
+  }
+
+  message.textContent = "Social link saved successfully!";
+
+  document.getElementById("socialPlatform").value = "";
+  document.getElementById("socialUrl").value = "";
+
+  loadSocialLinks();
+}
+
+async function loadSocialLinks() {
+  const list = document.getElementById("socialLinkList");
+
+  const { data, error } = await supabaseClient
+    .from("social_links")
+    .select("*")
+    .order("platform");
+
+  if (error) {
+    list.textContent = "Error: " + error.message;
+    return;
+  }
+
+  list.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    list.textContent = "No social links added yet.";
+    return;
+  }
+
+  data.forEach(link => {
+    const item = document.createElement("div");
+    item.style.cssText =
+      "padding:12px;margin:10px 0;background:#263449;border-radius:8px;";
+
+    const name = document.createElement("p");
+    name.textContent = link.platform;
+
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.style.marginTop = "8px";
+
+    edit.onclick = () => {
+      document.getElementById("socialPlatform").value = link.platform;
+      document.getElementById("socialUrl").value = link.url;
+    };
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.style.marginLeft = "10px";
+    remove.style.background = "#c0392b";
+
+    remove.onclick = () => deleteSocialLink(link.id);
+
+    item.append(name, edit, remove);
+    list.appendChild(item);
+  });
+}
+
+async function deleteSocialLink(id) {
+  if (!confirm("Delete this social media link?")) return;
+
+  const { error } = await supabaseClient
+    .from("social_links")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Error: " + error.message);
+    return;
+  }
+
+  alert("Social link deleted.");
+  loadSocialLinks();
+}
+
+loadSocialLinks();
 
 checkAdmin();
 </script>

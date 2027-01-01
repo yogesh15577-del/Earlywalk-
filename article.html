@@ -109,7 +109,7 @@ document.getElementById("whatsappShare")
   const message = "Read this article on EARLYWALK: " + title + " " + url;
 
   window.open(
-    "https://wa.me/?text=" + encodeURIComponent(message),
+    "https://api.whatsapp.com/send?text=" + encodeURIComponent(message),
     "_blank"
   );
 });

@@ -114,7 +114,33 @@ document.getElementById("whatsappShare")
   );
 });
 </script>
+<button id="shareArticle"
+style="background:#2563eb;color:white;border:none;padding:12px 20px;border-radius:8px;font-size:16px;cursor:pointer;margin:8px;">
+Share Article
+</button>
 
+<script>
+document.getElementById("shareArticle")
+.addEventListener("click", async function () {
+
+  const shareData = {
+    title: document.title,
+    text: "Read this article on EARLYWALK",
+    url: window.location.href
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {
+      console.log("Sharing cancelled");
+    }
+  } else {
+    alert("Sharing is not supported on this browser.");
+  }
+
+});
+</script>
 <h2>Related Articles</h2>
 
 <div id="relatedArticles">

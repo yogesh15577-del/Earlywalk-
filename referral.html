@@ -405,6 +405,33 @@ function requestWithdrawal(){
  "Withdrawals are not activated in this prototype.";
 }
 
+async function shareReferral() {
+  const link = document.getElementById("referralLink").textContent;
+
+  if (!link) {
+    alert("Your referral link is not ready yet.");
+    return;
+  }
+
+  const shareData = {
+    title: "Join EARLYWALK",
+    text: "Explore AI skills and global opportunities with EARLYWALK. Join here:",
+    url: link
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        alert("Unable to share. Please copy your referral link.");
+      }
+    }
+  } else {
+    copyReferral();
+  }
+}
+
 calculate();
 </script>
 </body>

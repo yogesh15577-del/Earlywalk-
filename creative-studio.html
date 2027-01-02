@@ -245,6 +245,23 @@ function updateVideoTimeline(video){
   $('videoEnd').placeholder='Loading duration…';
 });
  $('setVideoEnd').addEventListener('click',()=>{if(videoDuration)$('videoEnd').value=videoDuration.toFixed(1)});
+ $('setStartFromPlayhead').addEventListener('click',()=>{
+  if(!videoPlayer){
+    alert('Please upload a video first.');
+    return;
+  }
+
+  $('videoStart').value=videoPlayer.currentTime.toFixed(1);
+});
+
+$('setEndFromPlayhead').addEventListener('click',()=>{
+  if(!videoPlayer){
+    alert('Please upload a video first.');
+    return;
+  }
+
+  $('videoEnd').value=videoPlayer.currentTime.toFixed(1);
+});
  $('saveVideoProject').addEventListener('click',()=>{
    const file=$('videoFile').files[0];if(!file){alert('Please choose a video first.');return}
    const start=Number($('videoStart').value||0),end=Number($('videoEnd').value||videoDuration);

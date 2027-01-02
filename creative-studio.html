@@ -76,6 +76,14 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
     <div class="field"><label for="videoEnd">Trim end (seconds)</label><input id="videoEnd" type="number" min="0" step=".1" placeholder="Video duration"></div>
    </div>
    <div class="actions">
+  <button class="btn" id="setStartFromPlayhead">
+    Set start from current position
+  </button>
+  <button class="btn" id="setEndFromPlayhead">
+    Set end from current position
+  </button>
+</div>
+   <div class="actions">
   <button class="btn" id="setVideoEnd">Use full duration</button>
   <button class="btn" id="saveVideoProject">Save video project</button>
   <button class="btn primary" id="exportTrimmedVideo">Export trimmed video</button>

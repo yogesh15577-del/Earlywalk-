@@ -406,14 +406,38 @@ function requestWithdrawal(){
 }
 
 async function shareReferral() {
- alert("EARLYWALK Share button is working!");
-  const link = document.getElementById("referralLink").textContent;
+  const link = document.getElementById("referralLink").textContent.trim();
 
   if (!link) {
-    alert("Your referral link is not ready yet.");
+    alert("Referral link is not ready.");
     return;
   }
 
+  const message =
+    "Join EARLYWALK and explore AI skills and global opportunities!\n\n" +
+    link;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "Join EARLYWALK",
+        text: message
+      });
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        alert("Sharing failed. Please copy your referral link.");
+      }
+    }
+  } else {
+    try {
+      await navigator.clipboard.writeText(message);
+      alert("Referral message copied. Paste it into WhatsApp or Facebook.");
+    } catch (error) {
+      alert("Please copy your referral link manually: " + link);
+    }
+  }
+}
+  
   const shareData = {
     title: "Join EARLYWALK",
     text: "Explore AI skills and global opportunities with EARLYWALK. Join here:",

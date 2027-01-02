@@ -243,7 +243,128 @@ function updateVideoTimeline(video){
    if(start<0||end<=start||end>videoDuration+0.1){alert('Check the trim start and end values.');return}
    saveProject('Video',file.name,`Trim plan: ${start}s to ${end}s · Original file: ${file.name}`);
  });
+$('exportTrimmedVideo').addEventListener('click',async()=>{
+  const status=$('videoExportStatus');
+  const video=videoPlayer;
 
+  if(!video || !videoDuration){
+    status.textContent='Please upload a video first.';
+    return;
+  }
+
+  const start=Number($('videoStart').value);
+  const end=Number($('videoEnd').value || videoDuration);
+
+  if(!Number.isFinite(start) || !Number.isFinite(end) ||
+     start<0 || end<=start || end>videoDuration){
+    status.textContent='Please enter valid trim start and end times.';
+    return;
+  }
+
+  if(!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream){
+    status.textContent='Video export is not supported by this browser.';
+    return;
+  }
+
+  const capture=video.captureStream || video.mozCaptureStream;
+
+  if(!capture){
+    status.textContent='This browser cannot capture the original audio. Export is unavailable.';
+    return;
+  }
+
+  const mimeType=[
+    'video/webm;codecs=vp9,opus',
+    'video/webm;codecs=vp8,opus',
+    'video/webm'
+  ].find(type=>MediaRecorder.isTypeSupported(type));
+
+  if(!mimeType){
+    status.textContent='No supported WebM recording format was found.';
+    return;
+  }
+
+  status.textContent='Preparing video export…';
+
+  const canvas=document.createElement('canvas');
+  canvas.width=video.videoWidth;
+  canvas.height=video.videoHeight;
+
+  const ctx=canvas.getContext('2d');
+  const canvasStream=canvas.captureStream(30);
+  const audioStream=capture.call(video);
+
+  audioStream.getAudioTracks().forEach(track=>{
+    canvasStream.addTrack(track);
+  });
+
+  const chunks=[];
+  let recorder;
+  let animationId;
+
+  try{
+    video.pause();
+    video.currentTime=start;
+
+    await new Promise(resolve=>{
+      video.addEventListener('seeked',resolve,{once:true});
+    });
+
+    recorder=new MediaRecorder(canvasStream,{mimeType});
+
+    recorder.ondataavailable=e=>{
+      if(e.data.size>0)chunks.push(e.data);
+    };
+
+    recorder.onstop=()=>{
+      cancelAnimationFrame(animationId);
+
+      const blob=new Blob(chunks,{type:mimeType});
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement('a');
+
+      link.href=url;
+      link.download='earlywalk-trimmed-video.webm';
+      link.click();
+
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+      canvasStream.getTracks().forEach(track=>track.stop());
+      audioStream.getTracks().forEach(track=>track.stop());
+
+      status.textContent='Export finished. Your WebM video download should begin.';
+    };
+
+    function drawFrame(){
+      if(recorder.state!=='recording')return;
+
+      ctx.drawImage(video,0,0,canvas.width,canvas.height);
+
+      if(video.currentTime>=end){
+        video.pause();
+        recorder.stop();
+        return;
+      }
+
+      animationId=requestAnimationFrame(drawFrame);
+    }
+
+    recorder.start(250);
+    await video.play();
+
+    drawFrame();
+    status.textContent='Exporting video… Please keep this page open.';
+
+  }catch(error){
+    if(recorder && recorder.state==='recording'){
+      recorder.stop();
+    }else{
+      canvasStream.getTracks().forEach(track=>track.stop());
+      audioStream.getTracks().forEach(track=>track.stop());
+      status.textContent='Export failed. Please try a smaller video file.';
+    }
+  }
+});
  let sourceImage=null;
  $('imageFile').addEventListener('change',e=>{
    const file=e.target.files[0];if(!file)return;

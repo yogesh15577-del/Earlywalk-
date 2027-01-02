@@ -1,1 +1,438 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EARLYWALK | Digital Services</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#071426;
+  color:#f5f8ff;
+}
+header{
+  background:#102440;
+  padding:20px;
+  border-bottom:1px solid #29415e;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.brand{font-size:23px;font-weight:bold;color:#75bdff}
+header a,.links a{color:#75bdff;text-decoration:none}
+.container{max-width:1100px;margin:auto;padding:22px}
+.hero{text-align:center;padding:35px 10px}
+.hero h1{font-size:32px;margin-bottom:10px}
+.hero p{color:#b8c7d9;line-height:1.6}
+.panel{
+  background:#102440;
+  border:1px solid #29415e;
+  border-radius:13px;
+  padding:20px;
+  margin-bottom:22px;
+}
+h2{font-size:21px;margin-top:0}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  margin:8px 0 15px;
+  border:1px solid #36516f;
+  border-radius:7px;
+  background:#071426;
+  color:white;
+  font-size:15px;
+}
+textarea{min-height:100px;resize:vertical}
+label{font-size:14px;color:#d5e2f0}
+button{
+  padding:12px 18px;
+  border:0;
+  border-radius:7px;
+  background:#1687ed;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#36516f}
+.danger{background:#a83d49}
+#message,#accountStatus{
+  margin:12px 0;
+  color:#75bdff;
+  font-size:14px;
+}
+.search{margin-bottom:20px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+}
+.service{
+  background:#102440;
+  border:1px solid #29415e;
+  border-radius:12px;
+  padding:18px;
+  overflow-wrap:anywhere;
+}
+.service h3{color:#75bdff;margin-top:0}
+.category{font-size:12px;color:#9db5d0}
+.description{color:#d3dfed;line-height:1.5}
+.price{font-size:21px;font-weight:bold;margin:15px 0}
+.meta{font-size:13px;color:#aebed0;margin-bottom:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.hidden{display:none}
+.empty{text-align:center;color:#aebed0;padding:25px}
+footer{text-align:center;padding:25px;color:#91a6bd}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">∞ EARLYWALK</div>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    &nbsp; | &nbsp;
+    <a href="index.html">Home</a>
+    &nbsp; | &nbsp;
+    <a href="login.html">Login</a>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>Digital Services Marketplace</h1>
+  <p>Discover professional digital services, connect with providers and grow your opportunities with EARLYWALK.</p>
+</section>
+
+<section class="panel">
+  <h2>Member Account</h2>
+  <p id="accountStatus">Checking your account...</p>
+  <div id="loginLink" class="hidden">
+    <a href="login.html">Sign in to publish your service</a>
+  </div>
+</section>
+
+<section class="panel" id="publishPanel">
+  <h2 id="formTitle">Publish Your Digital Service</h2>
+
+  <form id="serviceForm">
+    <label for="title">Service Title</label>
+    <input id="title" maxlength="120" required
+      placeholder="Example: Professional Logo Design">
+
+    <label for="category">Service Category</label>
+    <select id="category" required>
+      <option value="">Select category</option>
+      <option>Graphic Design</option>
+      <option>AI Content Creation</option>
+      <option>Video Editing</option>
+      <option>Website Development</option>
+      <option>Writing and Translation</option>
+      <option>Digital Marketing</option>
+      <option>Virtual Assistant</option>
+      <option>E-commerce Assistance</option>
+      <option>Education and Learning</option>
+      <option>Other Digital Services</option>
+    </select>
+
+    <label for="description">Service Description</label>
+    <textarea id="description" maxlength="3000" required
+      placeholder="Explain what service you provide and what the customer receives."></textarea>
+
+    <label for="price">Price (USD)</label>
+    <input id="price" type="number" min="0.01" max="99999999"
+      step="0.01" required placeholder="Example: 25">
+
+    <label for="delivery">Delivery Time (Days)</label>
+    <input id="delivery" type="number" min="1" max="365"
+      required placeholder="Example: 3">
+
+    <button id="submitButton" type="submit">Publish Service</button>
+    <button id="cancelEdit" class="secondary hidden" type="button">Cancel Edit</button>
+  </form>
+
+  <p id="message" role="status"></p>
+</section>
+
+<section>
+  <h2>Explore Digital Services</h2>
+  <input class="search" id="searchInput"
+    placeholder="Search by service title or category...">
+
+  <div id="servicesList" class="grid">
+    <p class="empty">Loading services...</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2027 EARLYWALK · Always One Step Ahead.
+</footer>
+
+<script>
+const SUPABASE_URL = "https://elkfvdevskudldnxgkqq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4Yf40bnptXQZX2xfXLOjYQ_EwEidowp";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentUser = null;
+let editingId = null;
+let allServices = [];
+
+const form = document.getElementById("serviceForm");
+const message = document.getElementById("message");
+const servicesList = document.getElementById("servicesList");
+const submitButton = document.getElementById("submitButton");
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, function(char){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[char];
+  });
+}
+
+async function checkAccount(){
+  const {data,error} = await client.auth.getUser();
+
+  if(error){
+    console.error(error);
+  }
+
+  currentUser = data?.user || null;
+
+  const status = document.getElementById("accountStatus");
+  const loginLink = document.getElementById("loginLink");
+  const publishPanel = document.getElementById("publishPanel");
+
+  if(currentUser){
+    status.textContent = "Signed in as " + currentUser.email;
+    loginLink.classList.add("hidden");
+    publishPanel.classList.remove("hidden");
+  }else{
+    status.textContent = "You are browsing as a visitor. Sign in to publish services.";
+    loginLink.classList.remove("hidden");
+    publishPanel.classList.add("hidden");
+  }
+}
+
+async function loadServices(){
+  servicesList.innerHTML = '<p class="empty">Loading services...</p>';
+
+  const {data,error} = await client
+    .from("digital_services")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    servicesList.innerHTML =
+      '<p class="empty">Unable to load services: ' +
+      escapeHTML(error.message) + '</p>';
+    return;
+  }
+
+  allServices = data || [];
+  displayServices(allServices);
+}
+
+function displayServices(services){
+  if(!services.length){
+    servicesList.innerHTML =
+      '<p class="empty">No services found. Be the first to publish one!</p>';
+    return;
+  }
+
+  servicesList.innerHTML = services.map(service => {
+    const ownService =
+      currentUser && currentUser.id === service.user_id;
+
+    const provider = escapeHTML(
+      service.provider_name || "EARLYWALK Member"
+    );
+
+    return `
+      <article class="service">
+        <div class="category">${escapeHTML(service.category)}</div>
+        <h3>${escapeHTML(service.title)}</h3>
+        <div class="meta">Provider: ${provider}</div>
+        <p class="description">${escapeHTML(service.description)}</p>
+        <div class="price">$${Number(service.price_usd).toFixed(2)} USD</div>
+        <div class="meta">
+          Delivery: ${escapeHTML(service.delivery_days)} days
+        </div>
+        ${ownService ? `
+          <div class="meta">Your service · ${escapeHTML(service.status)}</div>
+          <div class="actions">
+            <button class="secondary" data-action="edit"
+              data-id="${escapeHTML(service.id)}">Edit</button>
+            <button class="secondary" data-action="pause"
+              data-id="${escapeHTML(service.id)}">
+              ${service.status === "published" ? "Pause" : "Publish"}
+            </button>
+          </div>
+        ` : ""}
+      </article>
+    `;
+  }).join("");
+}
+
+form.addEventListener("submit", async function(event){
+  event.preventDefault();
+  message.textContent = "";
+
+  if(!currentUser){
+    message.textContent = "Please sign in before publishing a service.";
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Saving...";
+
+  const providerName =
+    currentUser.user_metadata?.full_name ||
+    currentUser.user_metadata?.name ||
+    currentUser.email.split("@")[0];
+
+  const serviceData = {
+    user_id: currentUser.id,
+    provider_name: providerName,
+    title: document.getElementById("title").value.trim(),
+    category: document.getElementById("category").value,
+    description: document.getElementById("description").value.trim(),
+    price_usd: Number(document.getElementById("price").value),
+    delivery_days: Number(document.getElementById("delivery").value),
+    status: "published"
+  };
+
+  try{
+    let result;
+
+    if(editingId){
+      result = await client
+        .from("digital_services")
+        .update(serviceData)
+        .eq("id",editingId)
+        .eq("user_id",currentUser.id);
+    }else{
+      result = await client
+        .from("digital_services")
+        .insert(serviceData);
+    }
+
+    if(result.error) throw result.error;
+
+    message.textContent = editingId
+      ? "Service updated successfully."
+      : "Your service has been published!";
+
+    resetForm();
+    await loadServices();
+
+  }catch(error){
+    message.textContent = error.message;
+  }finally{
+    submitButton.disabled = false;
+    submitButton.textContent = editingId
+      ? "Update Service"
+      : "Publish Service";
+  }
+});
+
+function resetForm(){
+  form.reset();
+  editingId = null;
+  document.getElementById("formTitle").textContent =
+    "Publish Your Digital Service";
+  submitButton.textContent = "Publish Service";
+  document.getElementById("cancelEdit").classList.add("hidden");
+}
+
+document.getElementById("cancelEdit").addEventListener("click",resetForm);
+
+servicesList.addEventListener("click",async function(event){
+  const button = event.target.closest("button[data-action]");
+  if(!button || !currentUser) return;
+
+  const id = button.dataset.id;
+  const service = allServices.find(item => item.id === id);
+
+  if(!service || service.user_id !== currentUser.id) return;
+
+  if(button.dataset.action === "edit"){
+    editingId = id;
+    document.getElementById("title").value = service.title;
+    document.getElementById("category").value = service.category;
+    document.getElementById("description").value = service.description;
+    document.getElementById("price").value = service.price_usd;
+    document.getElementById("delivery").value = service.delivery_days;
+
+    document.getElementById("formTitle").textContent = "Edit Your Service";
+    submitButton.textContent = "Update Service";
+    document.getElementById("cancelEdit").classList.remove("hidden");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  if(button.dataset.action === "pause"){
+    button.disabled = true;
+
+    const newStatus =
+      service.status === "published" ? "paused" : "published";
+
+    const {error} = await client
+      .from("digital_services")
+      .update({status:newStatus})
+      .eq("id",id)
+      .eq("user_id",currentUser.id);
+
+    if(error){
+      message.textContent = error.message;
+    }else{
+      message.textContent = "Service status updated.";
+    }
+
+    await loadServices();
+  }
+});
+
+document.getElementById("searchInput")
+.addEventListener("input",function(){
+  const term = this.value.toLowerCase().trim();
+
+  const filtered = allServices.filter(service =>
+    service.title.toLowerCase().includes(term) ||
+    service.category.toLowerCase().includes(term) ||
+    service.description.toLowerCase().includes(term)
+  );
+
+  displayServices(filtered);
+});
+
+async function startPage(){
+  await checkAccount();
+  await loadServices();
+}
+
+startPage();
+</script>
+
+</body>
+</html>
+

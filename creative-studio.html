@@ -82,6 +82,17 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
     <button class="btn" id="videoRestart">↺ Restart</button>
   </div>
 </div>
+   <div class="card" style="margin-top:14px">
+  <h4>Video Aspect Ratio</h4>
+  <div class="field">
+    <label for="videoAspectRatio">Choose video format</label>
+    <select id="videoAspectRatio">
+      <option value="16:9" selected>16:9 — YouTube / Widescreen</option>
+      <option value="9:16">9:16 — Reels / Shorts</option>
+      <option value="1:1">1:1 — Square</option>
+    </select>
+  </div>
+</div>
    <div class="grid">
     <div class="field"><label for="videoStart">Trim start (seconds)</label><input id="videoStart" type="number" min="0" step=".1" value="0"></div>
     <div class="field"><label for="videoEnd">Trim end (seconds)</label><input id="videoEnd" type="number" min="0" step=".1" placeholder="Video duration"></div>

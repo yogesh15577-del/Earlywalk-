@@ -131,6 +131,9 @@ th{color:#93c5fd}
  th,td{padding:9px 5px}
 }
 </style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 </head>
 
 <body>
@@ -288,6 +291,41 @@ th{color:#93c5fd}
 
 <script>
 const memberId = document.getElementById("memberId");
+
+const SUPABASE_URL =
+  "https://elkfvdevskudldnxgkqq.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_4Yf40bnptXQZX2xfXLOjYQ_EwEidowp";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function protectReferralPage() {
+  try {
+    const { data, error } = await client.auth.getSession();
+
+    if (error || !data.session) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    const user = data.session.user;
+
+    memberId.value = user.id;
+
+    updateReferralLink();
+
+  } catch (error) {
+    console.error("Referral authentication failed:", error);
+    alert("Unable to verify your account. Please try again.");
+    window.location.href = "login.html";
+  }
+}
+
+protectReferralPage();
 
 function updateReferralLink(){
  const base = window.location.href.split("?")[0];

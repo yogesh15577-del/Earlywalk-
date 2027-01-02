@@ -314,9 +314,22 @@ async function protectReferralPage() {
 
     const user = data.session.user;
 
-    memberId.value = user.id;
+    
+const { data: referral, error: referralError } =
+  await client
+    .from("ew_referral_codes")
+    .select("referral_code")
+    .eq("user_id", user.id)
+    .single();
 
-    updateReferralLink();
+if (referralError || !referral) {
+  throw referralError || new Error("Referral code not found");
+}
+
+memberId.value = referral.referral_code;
+
+updateReferralLink();
+
 
   } catch (error) {
     console.error("Referral authentication failed:", error);

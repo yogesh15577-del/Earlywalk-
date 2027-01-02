@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>EARLYWALK Referral Dashboard</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1220;
+ color:#eef4ff;
+}
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:18px;
+}
+.header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:20px;
+}
+.brand{font-size:24px;font-weight:bold;color:#60a5fa}
+.subtitle{color:#94a3b8;font-size:13px;margin-top:5px}
+.card{
+ background:#121d2e;
+ border:1px solid #26364d;
+ border-radius:12px;
+ padding:17px;
+ margin-bottom:15px;
+}
+h2{font-size:20px;margin:0 0 15px}
+h3{font-size:15px;margin:0 0 12px}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+}
+.stat{
+ background:#18263a;
+ border-radius:10px;
+ padding:15px;
+}
+.stat small{color:#94a3b8}
+.stat strong{
+ display:block;
+ font-size:23px;
+ margin-top:9px;
+ color:#60a5fa;
+}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+input,select{
+ width:100%;
+ padding:12px;
+ border-radius:7px;
+ border:1px solid #34445a;
+ background:#0b1220;
+ color:white;
+ margin:7px 0 12px;
+}
+button{
+ padding:11px 16px;
+ background:#2563eb;
+ border:0;
+ border-radius:7px;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin:4px 2px 4px 0;
+}
+button.secondary{background:#334155}
+button.green{background:#15803d}
+button:disabled{opacity:.5;cursor:not-allowed}
+.referral-link{
+ background:#0b1220;
+ border:1px dashed #3b82f6;
+ border-radius:8px;
+ padding:12px;
+ overflow-wrap:anywhere;
+ font-size:13px;
+ margin:10px 0;
+}
+.level{
+ border-left:4px solid #3b82f6;
+ padding:12px;
+ margin:10px 0;
+ background:#18263a;
+ border-radius:6px;
+}
+.level:nth-child(2){border-color:#22c55e}
+.level:nth-child(3){border-color:#eab308}
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:13px;
+}
+th,td{
+ text-align:left;
+ padding:12px 8px;
+ border-bottom:1px solid #26364d;
+}
+th{color:#93c5fd}
+.green-text{color:#4ade80}
+.muted{color:#94a3b8;font-size:12px}
+.notice{
+ background:#302719;
+ border:1px solid #80602d;
+ padding:12px;
+ border-radius:8px;
+ color:#fcd9a1;
+ font-size:12px;
+ line-height:1.6;
+}
+.hidden{display:none}
+@media(max-width:700px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:1fr}
+ table{font-size:11px}
+ th,td{padding:9px 5px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="header">
+ <div>
+  <div class="brand">EARLYWALK</div>
+  <div class="subtitle">AI Skills. Global Opportunities. Real Earnings.</div>
+ </div>
+ <button class="secondary" onclick="showSection('dashboard')">
+ Member Dashboard
+ </button>
+</header>
+
+<div class="card">
+ <h2>Referral Income Dashboard</h2>
+ <p class="muted">Welcome to your EARLYWALK referral centre.</p>
+
+ <label>Member Referral ID</label>
+ <input id="memberId" value="EW10001" readonly>
+
+ <label>Your Referral Link</label>
+ <div class="referral-link" id="referralLink"></div>
+ <button onclick="copyReferral()">Copy Referral Link</button>
+</div>
+
+<div class="stats">
+ <div class="stat">
+  <small>Total Earnings (Demo)</small>
+  <strong id="total">₹0</strong>
+ </div>
+ <div class="stat">
+  <small>Pending</small>
+  <strong id="pending">₹0</strong>
+ </div>
+ <div class="stat">
+  <small>Approved</small>
+  <strong id="approved">₹0</strong>
+ </div>
+ <div class="stat">
+  <small>Withdrawable</small>
+  <strong id="withdrawable">₹0</strong>
+ </div>
+</div>
+
+<div class="grid" style="margin-top:15px">
+
+<div class="card">
+ <h2>My Referral Network</h2>
+
+ <div class="level">
+  <h3>Level 1</h3>
+  <strong id="level1">0</strong>
+  <p class="muted">Direct referral members</p>
+ </div>
+
+ <div class="level">
+  <h3>Level 2</h3>
+  <strong id="level2">0</strong>
+  <p class="muted">Second-level members</p>
+ </div>
+
+ <div class="level">
+  <h3>Level 3</h3>
+  <strong id="level3">0</strong>
+  <p class="muted">Third-level members</p>
+ </div>
+</div>
+
+<div class="card">
+ <h2>Commission Calculator</h2>
+ <p class="muted">Illustrative calculation using a 10% platform fee.</p>
+
+ <label>Customer purchase amount (₹)</label>
+ <input type="number" id="saleAmount" value="1000" min="1">
+
+ <label>Platform fee (%)</label>
+ <input type="number" id="platformFee" value="10" min="0" max="100">
+
+ <button onclick="calculate()">Calculate Commission</button>
+
+ <div id="calculation" class="level">
+  Enter an amount to calculate.
+ </div>
+
+ <p class="muted">
+  Proposed allocation: Level 1 = 40%, Level 2 = 10%,
+  Level 3 = 5% of the platform fee.
+ </p>
+</div>
+
+</div>
+
+<div class="card">
+ <h2>Referral Commission History</h2>
+ <div style="overflow-x:auto">
+ <table>
+ <thead>
+ <tr>
+  <th>Transaction</th>
+  <th>Level</th>
+  <th>Sale Amount</th>
+  <th>Commission</th>
+  <th>Status</th>
+ </tr>
+ </thead>
+ <tbody id="history">
+ <tr>
+  <td colspan="5" class="muted">No transactions available.</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+</div>
+
+<div class="card">
+ <h2>Withdrawal Request</h2>
+ <p class="muted">Demo interface only. No real payment is processed.</p>
+
+ <label>Withdrawal Amount (₹)</label>
+ <input type="number" id="withdrawAmount" min="1" placeholder="Enter amount">
+
+ <label>Payment Method</label>
+ <select id="paymentMethod">
+  <option value="Bank Transfer">Bank Transfer</option>
+  <option value="UPI">UPI</option>
+ </select>
+
+ <button class="green" onclick="requestWithdrawal()" disabled>
+ Withdrawal Activation Pending
+ </button>
+
+ <div id="withdrawMessage" class="muted"></div>
+</div>
+
+<div class="card">
+ <h2>Referral Rules</h2>
+ <div class="notice">
+  1. Membership registration is free.<br>
+  2. No commission is paid for recruiting members.<br>
+  3. Rewards are linked only to eligible genuine customer sales.<br>
+  4. Cancelled and refunded orders are not eligible.<br>
+  5. All commissions require transaction verification.<br>
+  6. Three-level payouts require legal approval before activation.<br>
+  7. No income is guaranteed.
+ </div>
+</div>
+
+<footer class="muted" style="text-align:center;padding:20px">
+ EARLYWALK © 2027 | Referral Management System
+</footer>
+
+</div>
+
+<script>
+const memberId = document.getElementById("memberId");
+
+function updateReferralLink(){
+ const base = window.location.href.split("?")[0];
+ document.getElementById("referralLink").textContent =
+ base + "?ref=" + encodeURIComponent(memberId.value);
+}
+
+updateReferralLink();
+
+function copyReferral(){
+ const link = document.getElementById("referralLink").textContent;
+
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(link)
+   .then(()=>alert("Referral link copied!"))
+   .catch(()=>alert("Please copy the referral link manually."));
+ }else{
+  alert("Please copy: " + link);
+ }
+}
+
+function calculate(){
+ const sale = Number(document.getElementById("saleAmount").value);
+ const feeRate = Number(document.getElementById("platformFee").value);
+
+ const output = document.getElementById("calculation");
+
+ if(!Number.isFinite(sale) || sale<=0 ||
+    !Number.isFinite(feeRate) || feeRate<0 || feeRate>100){
+  output.textContent = "Please enter valid amounts.";
+  return;
+ }
+
+ const fee = sale * feeRate / 100;
+ const l1 = fee * .40;
+ const l2 = fee * .10;
+ const l3 = fee * .05;
+ const retained = fee - l1 - l2 - l3;
+
+ output.innerHTML = `
+  <h3>Illustrative Commission Breakdown</h3>
+  <p>Customer purchase: ₹${sale.toFixed(2)}</p>
+  <p>Platform fee: ₹${fee.toFixed(2)}</p>
+  <p>Level 1: <b>₹${l1.toFixed(2)}</b></p>
+  <p>Level 2: <b>₹${l2.toFixed(2)}</b></p>
+  <p>Level 3: <b>₹${l3.toFixed(2)}</b></p>
+  <p class="green-text">Company retains: ₹${retained.toFixed(2)}</p>
+ `;
+}
+
+function showSection(section){
+ if(section==="dashboard"){
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+}
+
+function requestWithdrawal(){
+ document.getElementById("withdrawMessage").textContent =
+ "Withdrawals are not activated in this prototype.";
+}
+
+calculate();
+</script>
+</body>
+</html>
